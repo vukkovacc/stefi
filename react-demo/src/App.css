@@ -1,0 +1,129 @@
+#root {
+    width: 100%; /* Umesto max-width */
+    max-width: none; /* Uklanja ograničenje širine */
+    margin: auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.text-primary {
+  color: #000 !important;
+}
+
+.body {
+  color: #000 !important;
+}
+
+
+.logo {
+    height: 6em;
+    padding: 1.5em;
+    will-change: filter;
+    transition: filter 300ms;
+}
+.logo:hover {
+    filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+    filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a:nth-of-type(2) .logo {
+        animation: logo-spin infinite 20s linear;
+    }
+}
+
+.card {
+    padding: 2em;
+}
+
+.read-the-docs {
+    color: #888;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;  /* Ovo je već postavljeno, ali proveri da nema overflow */
+    box-sizing: border-box;  /* Ovo sprečava da padding poveća širinu */
+    background: #f8f9fa;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.main-content {
+  padding-top: 55px; /* pomeri sve stranice ispod navbara */
+}
+
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 576px) {
+  #root {
+    padding: 1rem; /* manji padding */
+    text-align: left; /* tekst ulevo, pregledniji na malom ekranu */
+  }
+
+  .main-content {
+    padding-top: 65px; /* malo više zbog navbar-a na telefonu */
+  }
+
+  .card {
+    padding: 1rem; /* manje margine u karticama */
+    margin-bottom: 1rem;
+  }
+
+  .card img {
+    height: auto;
+    max-height: 200px; /* slike da ne zauzimaju pola ekrana */
+    object-fit: contain;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-size: 1.1rem; /* smanji naslove da ne iskaču */
+  }
+
+  p, .card-text, .text-secondary {
+    font-size: 0.9rem; /* manji paragraf tekst */
+    line-height: 1.4;
+  }
+
+  /* Dugmad */
+  .btn {
+    width: 100%; /* dugmad da budu full-width na telefonu */
+    margin-top: 0.5rem;
+  }
+
+  /* Tabovi u product stranici */
+  #products-tabs.nav-pills {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  #products-tabs.nav-pills .nav-link {
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,47 @@
+/* Tabs container */
+#products-tabs.nav-pills .nav-link {
+  color: #000; /* tekst tabova crn */
+  border-radius: 8px;
+  font-size: 1.1rem;
+  padding: 10px 18px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover efekat */
+#products-tabs.nav-pills .nav-link:hover {
+  background-color: #f1f1f1;
+  color: #000;
+}
+
+/* Aktivni tab */
+#products-tabs.nav-pills .nav-link.active {
+  background-color: #000; /* aktivni tab crni */
+  color: #fff; /* tekst beo */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Dodaj malo razmaka između tabova */
+#products-tabs.nav-pills .nav-item {
+  margin: 0 6px;
+}
+
+@media (max-width: 768px) {
+  #products-tabs.nav-pills {
+    flex-direction: column; /* kolona umesto reda */
+    align-items: center; /* centriraj */
+  }
+
+  #products-tabs.nav-pills .nav-item {
+    width: 100%; /* svaki tab zauzima celu širinu */
+    margin: 4px 0; /* razmak između */
+  }
+
+  #products-tabs.nav-pills .nav-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+#products-tabs.nav-pills {
+  flex-wrap: wrap; /* dozvoli prelamanje */
+}
