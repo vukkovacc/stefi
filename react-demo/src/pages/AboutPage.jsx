@@ -55,7 +55,9 @@ const AboutPage = () => {
                     alt="Gostilje"
                     type="video/mp4"
                     allowFullScreen
-                    className="shadow-lg"
+                    className="shadow-lg fluid rounded"
+                    width="200" 
+                    height="400"
                 />
             </video>
           </Col>

@@ -1,0 +1,1988 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+eslint.config.js
+index.html
+package.json
+public/vite.svg
+README.md
+src/App.css
+src/App.jsx
+src/assets/react.svg
+src/auth.js
+src/axiosInstance.js
+src/components/BackGroundVideo.jsx
+src/components/Home.css
+src/components/Home.jsx
+src/components/NavigationBar.jsx
+src/components/products/Accessories.jsx
+src/components/products/AluminumSystems.jsx
+src/components/products/Panels.jsx
+src/components/products/PVCSystems.jsx
+src/components/products/SlidingSystems.jsx
+src/components/SingleSubject.jsx
+src/index.css
+src/main.jsx
+src/pages/AboutPage.jsx
+src/pages/ContactPage.jsx
+src/pages/HomePage.jsx
+src/pages/ne_zanima_nas/AllSubjects.jsx
+src/pages/ne_zanima_nas/LoginPage.jsx
+src/pages/ProductsPage.css
+src/pages/ProductsPage.jsx
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+
+export default [
+  { ignores: ['dist'] },
+  {
+    files: ['**/*.{js,jsx}'],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      ...reactHooks.configs.recommended.rules,
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
+    },
+  },
+]
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miks</title>
+    <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "react-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.8.4",
+    "bootstrap": "^5.3.3",
+    "react": "^19.0.0",
+    "react-bootstrap": "^2.10.9",
+    "react-bootstrap-icons": "^1.11.6",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "vite": "^6.2.0"
+  }
+}
+</file>
+
+<file path="public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+</file>
+
+<file path="src/App.css">
+#root {
+    width: 100%; /* Umesto max-width */
+    max-width: none; /* Uklanja ograničenje širine */
+    margin: auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.text-primary {
+  color: #000 !important;
+}
+
+.body {
+  color: #000 !important;
+}
+
+
+.logo {
+    height: 6em;
+    padding: 1.5em;
+    will-change: filter;
+    transition: filter 300ms;
+}
+.logo:hover {
+    filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+    filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a:nth-of-type(2) .logo {
+        animation: logo-spin infinite 20s linear;
+    }
+}
+
+.card {
+    padding: 2em;
+}
+
+.read-the-docs {
+    color: #888;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;  /* Ovo je već postavljeno, ali proveri da nema overflow */
+    box-sizing: border-box;  /* Ovo sprečava da padding poveća širinu */
+    background: #f8f9fa;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.main-content {
+  padding-top: 55px; /* pomeri sve stranice ispod navbara */
+}
+
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 576px) {
+  #root {
+    padding: 1rem; /* manji padding */
+    text-align: left; /* tekst ulevo, pregledniji na malom ekranu */
+  }
+
+  .main-content {
+    padding-top: 65px; /* malo više zbog navbar-a na telefonu */
+  }
+
+  .card {
+    padding: 1rem; /* manje margine u karticama */
+    margin-bottom: 1rem;
+  }
+
+  .card img {
+    height: auto;
+    max-height: 200px; /* slike da ne zauzimaju pola ekrana */
+    object-fit: contain;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-size: 1.1rem; /* smanji naslove da ne iskaču */
+  }
+
+  p, .card-text, .text-secondary {
+    font-size: 0.9rem; /* manji paragraf tekst */
+    line-height: 1.4;
+  }
+
+  /* Dugmad */
+  .btn {
+    width: 100%; /* dugmad da budu full-width na telefonu */
+    margin-top: 0.5rem;
+  }
+
+  /* Tabovi u product stranici */
+  #products-tabs.nav-pills {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  #products-tabs.nav-pills .nav-link {
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
+}
+</file>
+
+<file path="src/App.jsx">
+import './App.css';
+import {BrowserRouter as Router, Routes, Route, Navigate} from "react-router-dom";
+import NavigationBar from "./components/NavigationBar";
+import {lazy, Suspense, useEffect, useState} from "react";
+import {Spinner} from "react-bootstrap";
+import {isAuthenticated} from "./auth.js";
+
+// Layz-loading je tehnika koja omogucuje da se komponente ucitavaju samo kada su potrebne, npr. kada se pogodi ruta
+// Ovo znaci da se komponente ucitavaju asinhrono, sto znaci da se ucitavaju u pozadini
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage.jsx"));
+//const AllSubjects = lazy(() => import("./pages/AllSubjects"));
+//const LoginPage = lazy(() => import("./pages/LoginPage"));
+
+
+/**Ovo je privatna ruta koja proverava da li je korisnik prijavljen tako
+ element je komponenta koju želimo da prikažemo ako je korisnik prijavljen
+ ako je false onda korisnika preusmeravamo na login stranicu */
+const PrivateRoute = ({element}) => {
+    return isAuthenticated() ? element : <Navigate to="/login"/>;
+};
+
+function App() {
+    const [currentDate, setCurrentDate] = useState('');
+
+    useEffect(() => {
+        const date = new Date();                        //padStart dodaje nule ispred broj dok ne bude duzina 2
+        const formattedDate = `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}`;
+        setCurrentDate(formattedDate);
+    }, []);
+
+    return (
+        <>
+            <div className="App">
+                <Router>
+                    <div className="app-container">
+                        <NavigationBar/>
+                        <main className="main-content">
+                            {/* Suspense je komponenta koja omogucuje da se nesto izvrsi dok se ne ucta strana.
+                             Kod nas je to Spinner komponenta (kruzic) */}
+                            <Suspense fallback={<Spinner animation="border" role="status">
+                                <span className="visually-hidden">Loading...</span>
+                            </Spinner>}>
+                                <Routes>
+                                    {/* Kada se pogodi ruta prikazuje se komponenta (element) koja odgovara ruti */}
+                                    <Route path="/" element={<HomePage/>}/>
+                                    <Route path="/about" element={<AboutPage/>}/>
+                                    <Route path="/contact" element={<ContactPage/>}/>
+                                    <Route path="/work" element={<ProductsPage/>}/>
+                                    {/* <Route path="/login" element={<LoginPage/>}/> */}
+                                    {/* PrivateRoute je komponenta koja proverava da li je korisnik prijavljen */}
+                                    {/* <Route path="/subjects" element={<PrivateRoute element={<AllSubjects/>}/>}/> */}
+                                </Routes>
+                            </Suspense>
+                        </main>
+                    </div>
+                </Router>
+            </div>
+        </>
+    );
+}
+
+export default App;
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/auth.js">
+// Funkcije za autentikaciju korisnika -> proverava JWT
+export const isAuthenticated = () => {
+    const jwt = localStorage.getItem("jwt");
+    if (!jwt) return false;
+
+    try {
+        const parts = jwt.split(".");
+        if (parts.length !== 3) return false; // JWT mora imati tri dela
+
+        const payload = JSON.parse(atob(parts[1])); // Dekodiramo payload
+
+        if (!payload.exp) return false; // Ako nema exp, nije validan
+
+        return Date.now() < payload.exp * 1000; // Proverava da li je token istekao
+    } catch (error) {
+        console.error("Greška pri dekodiranju JWT tokena:", error);
+        return false; // Ako dođe do greške, vraća false
+    }
+};
+
+// Funkcija za odjavu korisnika
+export const logout = (navigate) => {
+    localStorage.removeItem("jwt");
+    navigate("/login");
+};
+</file>
+
+<file path="src/axiosInstance.js">
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
+// Axios default config
+const config = {
+    baseURL: 'http://localhost:8081', // Osnova URL-a na nasem backendu
+    timeout: 60000, // Timeout (opciono) koliko maksimalno cekamo odgovor
+    headers: {
+        'Content-Type': 'application/json', // Podrazumevani Content-Type
+    },
+};
+
+// Kreiranje Axios instance
+const _axios = axios.create(config);
+
+// Interceptor za request: dodavanje Authorization headera
+// Sluzi za dodavanje JWT tokena u Authorization header, radi tako sto pre svakog requesta proverava da li postoji JWT token u local storage-u
+_axios.interceptors.request.use(
+    (request) => {
+        const jwt = localStorage.getItem('jwt');
+        if (jwt) {
+            request.headers.Authorization = `Bearer ${jwt}`; // Dodavanje JWT tokena
+        }
+        return request;
+    },
+    (error) => {
+        // Obrađivanje greške pre slanja requesta
+        return Promise.reject(error);
+    }
+);
+
+// Interceptor za response: upravljanje greškama i dobrim odgovorima
+_axios.interceptors.response.use(
+    (response) => {
+        // Vraća response ako je uspešan
+        return response;
+    },
+    (error) => {
+        // Ako je greška 401, preusmeri na login
+        if (error.response && error.response.status === 401) {
+            const navigate = useNavigate();
+            navigate('/login'); // Redirektovanje na login stranicu
+        }
+        return Promise.reject(error);
+    }
+);
+
+// Eksportovanje Axios instance za korišćenje u aplikaciji
+export default _axios;
+</file>
+
+<file path="src/components/BackGroundVideo.jsx">
+import React from 'react';
+    import videoSource from '../assets/gostilje.mp4'; // If in src/assets
+
+    const VideoBackground = () => {
+      return (
+        <div className="video-background-container">
+          <video autoPlay loop muted className="background-video">
+            <source src={videoSource} type="video/mp4" />
+            Your browser does not support the video tag.
+          
+</video>
+          {/* Content to overlay on the video */}
+          <div className="content-overlay">
+            <h1>Your Content Here</h1>
+            <p>This text will appear on top of the video.</p>
+          </div>
+        </div>
+      );
+    };
+
+    export default VideoBackground;
+</file>
+
+<file path="src/components/Home.css">
+.hero-section {
+  height: 80vh;
+  background: url("../assets/background.webp") center/cover no-repeat;
+  position: relative;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45); /* tamni overlay */
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+</file>
+
+<file path="src/components/Home.jsx">
+import React from "react";
+import { Container, Row, Col, Button, Card } from "react-bootstrap";
+import "./Home.css"; // dodaćemo custom stil za background
+
+const Home = () => {
+  return (
+    <>
+      {/* Hero sekcija sa pozadinom */}
+      <div className="hero-section d-flex align-items-center text-center text-white">
+        <Container>
+          <h1 className="display-3 fw-bold">Kvalitetna stolarija za vaš dom</h1>
+          <p className="lead mb-4">
+            Sa vama od <span className="fw-bold">2007</span> — tradicija i
+            kvalitet u svakoj izradi.
+          </p>
+          <Button variant="light" size="lg" href="/work">
+            Pogledajte naš rad
+          </Button>
+        </Container>
+      </div>
+
+      {/* Usluge */}
+      <Container className="text-center mt-5 mb-5">
+        <Row className="g-4">
+          <Col md={4}>
+            <Card className="h-100 shadow-sm border-0">
+              <Card.Body>
+                <Card.Title>PVC Stolarija</Card.Title>
+                <Card.Text>
+                  Trajna i energetski efikasna rešenja koja se lako uklapaju u
+                  svaki prostor.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col md={4}>
+            <Card className="h-100 shadow-sm border-0">
+              <Card.Body>
+                <Card.Title>Aluminijumska stolarija</Card.Title>
+                <Card.Text>
+                  Moderan izgled, visoka otpornost i dug vek trajanja uz
+                  minimalno održavanje.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col md={4}>
+            <Card className="h-100 shadow-sm border-0">
+              <Card.Body>
+                <Card.Title>Uskočno-klizni otvori</Card.Title>
+                <Card.Text>
+                  Praktična rešenja za maksimalnu uštedu prostora i moderan
+                  enterijer.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+
+        <Row className="g-4 mt-3">
+          <Col md={6}>
+            <Card className="h-100 shadow-sm border-0">
+              <Card.Body>
+                <Card.Title>Roletne</Card.Title>
+                <Card.Text>
+                  Zaštita od sunca i neželjenih pogleda, sa modernim dizajnom i
+                  funkcionalnošću.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col md={6}>
+            <Card className="h-100 shadow-sm border-0">
+              <Card.Body>
+                <Card.Title>Komarnici</Card.Title>
+                <Card.Text>
+                  Diskretna i efikasna zaštita od insekata uz potpunu
+                  prozračnost prostora.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </Container>
+    </>
+  );
+};
+
+export default Home;
+</file>
+
+<file path="src/components/NavigationBar.jsx">
+import { Navbar, Nav, Container, Button, Image } from "react-bootstrap";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { isAuthenticated, logout } from "../auth.js";
+import logo from "../assets/miks-logo.png";
+
+const NavigationBar = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  return (
+    <Navbar bg="black" variant="dark" expand="lg">
+      <Container>
+        {/* Logo levo */}
+        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center">
+          {/* Ako imaš sliku loga ubaci je ovde */}
+          <Image
+            src={logo} // zameni putanju do svog loga
+            alt="Logo"
+            width="100"
+            height="61"
+            rounded
+            className="me-2"
+          />
+          Stolarija
+        </Navbar.Brand>
+
+        <Navbar.Toggle aria-controls="navbar-nav" />
+        <Navbar.Collapse id="navbar-nav">
+          {/* Navigacija desno */}
+          <Nav className="ms-auto me-3">
+            <Nav.Link
+              as={Link}
+              to="/"
+              className={location.pathname === "/" ? "active" : ""}
+            >
+              Home
+            </Nav.Link>
+            <Nav.Link
+              as={Link}
+              to="/work"
+              className={location.pathname === "/work" ? "active" : ""}
+            >
+              Products
+            </Nav.Link>
+            <Nav.Link
+              as={Link}
+              to="/about"
+              className={location.pathname === "/about" ? "active" : ""}
+            >
+              About
+            </Nav.Link>
+            <Nav.Link
+              as={Link}
+              to="/contact"
+              className={location.pathname === "/contact" ? "active" : ""}
+            >
+              Contact
+            </Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
+};
+
+export default NavigationBar;
+</file>
+
+<file path="src/components/products/Accessories.jsx">
+import React from "react";
+import { Row, Col, Card, Image } from "react-bootstrap";
+
+// slike komarnici
+import roloKomarnik from "../../assets/rolo-komarnik.png";
+import pliseKomarnik from "../../assets/plise.png";
+import fiksniKomarnik from "../../assets/fiksni-komarnik.png";
+
+// slike roletne
+import crossCutRoletna from "../../assets/roletnecross.png";
+import roletna from "../../assets/roletne.png";
+
+// slika garazna
+import garaznaVrata from "../../assets/garazna.png";
+
+const Accessories = () => {
+  return (
+    <div className="py-5">
+      {/* HERO */}
+      <div className="text-center mb-5">
+        <h3 className="fw-bold text-primary mb-3">
+          Roletne, komarnici i garažna vrata
+        </h3>
+        <p className="text-muted fs-6 mx-auto" style={{ maxWidth: "700px" }}>
+          Naši dodatni elementi ne samo da upotpunjuju izgled vašeg doma već i
+          značajno doprinose udobnosti, sigurnosti i funkcionalnosti prostora.
+        </p>
+      </div>
+
+      {/* ROLETNE */}
+      <div className="mb-5">
+        <h4 className="fw-bold text-secondary mb-3">Roletne</h4>
+        <p className="text-muted mb-4">
+          Efikasna zaštita od sunca i neželjenih pogleda. Pored estetskog
+          doprinosa, roletne obezbeđuju i bolju termo i zvučnu izolaciju.
+        </p>
+        <Row xs={1} md={2} className="g-4">
+          <Col>
+            <Card className="shadow-sm border-0 rounded-4 h-100">
+              <Image
+                src={roletna}
+                alt="Roletna"
+                fluid
+                className="rounded-top"
+              />
+              <Card.Body>
+                <Card.Title className="fw-bold">Klasične roletne</Card.Title>
+                <Card.Text className="text-muted">
+                  Klasično rešenje koje se uklapa u svaku fasadu, dostupno u
+                  različitim bojama i materijalima.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col>
+            <Card className="shadow-sm border-0 rounded-4 h-100">
+              <Image
+                src={crossCutRoletna}
+                alt="Cross-cut roletna"
+                fluid
+                className="rounded-top"
+              />
+              <Card.Body>
+                <Card.Title className="fw-bold">Cross-cut roletne</Card.Title>
+                <Card.Text className="text-muted">
+                  Moderniji sistem sa unapređenom izradom i boljom izolacijom,
+                  idealan za nove stambene objekte.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </div>
+
+      {/* KOMARNICI */}
+      <div className="mb-5">
+        <h4 className="fw-bold text-secondary mb-3">Komarnici</h4>
+        <p className="text-muted mb-4">
+          Komarnici pružaju diskretnu i efikasnu zaštitu od insekata, uz
+          maksimalnu prozračnost i prirodnu ventilaciju.
+        </p>
+        <Row xs={1} md={3} className="g-4">
+          <Col>
+            <Card className="shadow-sm border-0 rounded-4 h-100">
+              <Image
+                src={roloKomarnik}
+                alt="Rolo komarnik"
+                fluid
+                className="rounded-top"
+              />
+              <Card.Body>
+                <Card.Title className="fw-bold">Rolo komarnik</Card.Title>
+                <Card.Text className="text-muted">
+                  Praktičan sistem na povlačenje koji se lako montira i koristi.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col>
+            <Card className="shadow-sm border-0 rounded-4 h-100">
+              <Image
+                src={pliseKomarnik}
+                alt="Plise komarnik"
+                fluid
+                className="rounded-top"
+              />
+              <Card.Body>
+                <Card.Title className="fw-bold">Plise komarnik</Card.Title>
+                <Card.Text className="text-muted">
+                  Elegantno rešenje sa harmonika sistemom, pogodno za balkonska vrata.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col>
+            <Card className="shadow-sm border-0 rounded-4 h-100">
+              <Image
+                src={fiksniKomarnik}
+                alt="Fiksni komarnik"
+                fluid
+                className="rounded-top"
+              />
+              <Card.Body>
+                <Card.Title className="fw-bold">Fiksni komarnik</Card.Title>
+                <Card.Text className="text-muted">
+                  Najjednostavniji i najpovoljniji tip zaštite, pogodan za prozore
+                  koji se retko otvaraju.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </div>
+
+      {/* GARAŽNA VRATA */}
+      <div>
+        <h4 className="fw-bold text-secondary mb-3">Garažna vrata</h4>
+        <p className="text-muted mb-4">
+          Sigurno i praktično rešenje za sve tipove garaža. Naša vrata izrađena su
+          od kvalitetnih materijala, sa raznim mogućnostima otvaranja i
+          dodatnim sigurnosnim funkcijama.
+        </p>
+        <Row className="g-4">
+          <Col md={8} lg={6}>
+            <Card className="shadow-sm border-0 rounded-4">
+              <Image
+                src={garaznaVrata}
+                alt="Garažna vrata"
+                fluid
+                className="rounded-top"
+              />
+              <Card.Body>
+                <Card.Title className="fw-bold">Garažna vrata</Card.Title>
+                <Card.Text className="text-muted">
+                  Dostupna kao segmentna, rolo ili klizna, sa opcijom daljinskog
+                  upravljanja.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </div>
+    </div>
+  );
+};
+
+export default Accessories;
+</file>
+
+<file path="src/components/products/AluminumSystems.jsx">
+import React from "react";
+import { Card, Row, Col, Button } from "react-bootstrap";
+import alt77 from "../../assets/altermo.webp";
+import akord from "../../assets/acordion.webp";
+import ssi from "../../assets/ssi128.webp";
+import alh from "../../assets/alh.webp";
+
+const AluminumSystems = () => {
+  return (
+    <div>
+      <h3 className="mb-3 text-primary fw-bold">Aluminijumski sistemi</h3>
+      <p className="text-secondary mb-4">
+        Naši aluminijumski sistemi kombinuju čvrstoću, trajnost i moderan dizajn.
+        U ponudi imamo konstrukcije sa i bez termo prekida.
+      </p>
+
+      <Row xs={1} md={2} lg={2} className="g-4">
+        {/* Primer jedne kartice */}
+        {[
+          {
+            title: "AL Termo",
+            img: alt77,
+            desc: "Konstrukcija sa termo prekidom za vrhunsku izolaciju i stabilnost.",
+            link: "https://www.proal.rs/ws/media-library/169ae1c739c640689d2d864fefc8d559/alt-77-karalog-24.pdf",
+          },
+          {
+            title: "Akordion",
+            img: akord,
+            desc: "Fleksibilna aluminijumska konstrukcija pogodna za veće otvore.",
+            link: "https://www.proal.rs/ws/media-library/9cd44ea6d44f4a51a5d03ad1f37dd102/kds-55-akordion-katalog.pdf",
+          },
+          {
+            title: "SSi 128",
+            img: ssi,
+            desc: "Sistem sa termo prekidom idealan za energetski efikasne objekte.",
+            link: "https://www.proal.rs/ws/media-library/ed76453302d9438ea698d985791d30d0/ssi-128-podizno-klizni.pdf",
+          },
+          {
+            title: "AL Hladni",
+            img: alh,
+            desc: "Konstrukcija bez termo prekida za unutrašnje pregrade i objekte gde izolacija nije prioritet.",
+            link: "https://www.proal.rs/ws/media-library/f780b8a25ade4702b203d7d84420df14/alh-62.pdf",
+          },
+        ].map((item, idx) => (
+          <Col key={idx}>
+            <Card className="h-100 border-0 shadow-lg rounded-4">
+              <Card.Img
+                variant="top"
+                src={item.img}
+                alt={item.title}
+                style={{ height: "450px", objectFit: "contain" }}
+              />
+              <Card.Body>
+                <Card.Title className="text-primary fw-bold">
+                  {item.title}
+                </Card.Title>
+                <Card.Text className="text-secondary">{item.desc}</Card.Text>
+                <Button
+                  variant="outline-primary"
+                  href={item.link}
+                  target="_blank"
+                >
+                  📄 Preuzmi PDF
+                </Button>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    </div>
+  );
+};
+
+export default AluminumSystems;
+</file>
+
+<file path="src/components/products/Panels.jsx">
+import { Card, Button, Row, Col, Image } from "react-bootstrap";
+import { CheckCircle } from "react-bootstrap-icons";
+import aluKatalog from "../../assets/katalog_ALU.pdf";
+import alu from "../../assets/alupanel.png";
+import pvc from "../../assets/pvcpanel.png";
+
+
+const Panels = () => {
+  return (
+    <div className="py-5">
+      {/* HERO */}
+      <div className="text-center mb-5">
+        <h2 className="fw-bold text-primary mb-3">
+          PVC i aluminijumski paneli
+        </h2>
+        <p className="text-muted fs-6 mx-auto" style={{ maxWidth: "700px" }}>
+          Paneli za vrata i prozore predstavljaju savršen spoj estetike,
+          funkcionalnosti i dugotrajnosti. Bilo da preferirate klasičan ili
+          moderan dizajn, naši paneli se prilagođavaju svakom prostoru i daju
+          poseban pečat vašem domu ili poslovnom objektu.
+        </p>
+      </div>
+
+      {/* PVC vs ALU */}
+      <Row className="g-4 mb-5">
+        <Col md={6}>
+          <Card className="border-0 shadow-sm h-100 rounded-4">
+            <Card.Body className="p-4 text-center">
+              <Image src={pvc} alt="PVC paneli" fluid rounded className="mb-3 h-50" />
+              <h5 className="fw-bold text-secondary mb-3">PVC paneli</h5>
+              <p className="text-muted fs-6">
+                Laki za održavanje, energetski efikasni i dostupni u širokoj paleti
+                dezena i boja. Idealno rešenje za domove koji traže
+                dugotrajnost i estetiku.
+              </p>
+              <Button
+                variant="dark"
+                href="http://www.calcacak.rs/pvc.html"
+                target="_blank"
+              >
+                Pogledajte PVC panele
+              </Button>
+            </Card.Body>
+          </Card>
+        </Col>
+
+        <Col md={6}>
+          <Card className="border-0 shadow-sm h-100 rounded-4">
+            <Card.Body className="p-4 text-center">
+              <Image src={alu} alt="ALU paneli" fluid rounded className="mb-3 h-50" />
+              <h5 className="fw-bold text-secondary mb-3">ALU paneli</h5>
+              <p className="text-muted fs-6">
+                Moderan izgled, otpornost na vremenske uslove i mogućnost
+                sofisticiranih dizajnerskih rešenja za poslovne i stambene
+                objekte.
+              </p>
+              <Button variant="dark" href={aluKatalog} download>
+                Preuzmite ALU katalog
+              </Button>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+
+      {/* Prednosti */}
+      <div className="mb-5">
+        <h4 className="fw-bold text-secondary mb-4 text-center">
+          Zašto odabrati naše panele?
+        </h4>
+        <Row className="g-4 text-center">
+          {[
+            "Širok izbor dizajna – od minimalističkih linija do dekorisanih panela.",
+            "Dugotrajnost i otpornost – kvalitetni materijali otporni na uslove.",
+            "Energetska efikasnost – toplotna i zvučna izolacija.",
+            "Jednostavno održavanje – lako čišćenje i niski troškovi.",
+          ].map((text, i) => (
+            <Col md={3} sm={6} key={i}>
+              <div className="d-flex flex-column align-items-center">
+                <CheckCircle className="text-primary fs-2 mb-2" />
+                <p className="text-muted fs-6">{text}</p>
+              </div>
+            </Col>
+          ))}
+        </Row>
+      </div>
+
+      {/* Info sekcije */}
+      <Row className="g-4">
+        <Col md={6}>
+          <Card className="border-0 shadow-sm rounded-4 h-100">
+            <Card.Body>
+              <h5 className="fw-bold text-secondary mb-3">Mogućnosti prilagođavanja</h5>
+              <p className="text-muted">
+                Dostupni u različitim bojama, dezenima i obradama – mat, sjaj,
+                drvo dekor, 3D efekti. Opcije staklenih umetaka, inox dodataka i
+                reljefnih detalja omogućavaju da svaki panel bude unikatan.
+              </p>
+            </Card.Body>
+          </Card>
+        </Col>
+
+        <Col md={6}>
+          <Card className="border-0 shadow-sm rounded-4 h-100">
+            <Card.Body>
+              <h5 className="fw-bold text-secondary mb-3">Tehničke karakteristike</h5>
+              <ul className="text-muted fs-6 mb-0">
+                <li>Debljina panela: 24mm – 36mm</li>
+                <li>Otpornost na UV zrake i vlagu</li>
+                <li>Izrada po meri i zahtevima projekta</li>
+                <li>Kompatibilnost sa različitim sistemima vrata i prozora</li>
+              </ul>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </div>
+  );
+};
+
+export default Panels;
+</file>
+
+<file path="src/components/products/PVCSystems.jsx">
+import React, { useState } from "react";
+import { Card, ListGroup, Badge, Row, Col, Button, Modal } from "react-bootstrap";
+import mm70 from "../../assets/70mm.jpg";
+import mm76 from "../../assets/76mm.jpg";
+import mm88 from "../../assets/88mm.jpg";
+
+const PVCSystems = () => {
+  const [selectedSystem, setSelectedSystem] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+
+  const isMobile = window.innerWidth <= 768;
+
+  
+  const systems = [ 
+    {
+      id: "76",
+      title: "Trocal 76 sa srednjim zaptivanjem",
+      img: mm76,
+      desc: "Moderan PVC sistem sa odličnom toplotnom izolacijom i dugotrajnošću.",
+      details: `Trocal 76 predstavlja savremen 6-komorni sistem sa dubinom ugradnje od 76 mm i srednjim zaptivanjem. 
+  Ovaj sistem objedinjuje visok stepen energetske efikasnosti, zvučnu izolaciju i pouzdanu sigurnost. 
+  Dizajniran je tako da omogući fleksibilnost kod izbora stakala, uključujući dvostruko i trostruko zastakljivanje. 
+
+  Sa svojim savremenim izgledom, Trocal 76 nudi balans između funkcionalnosti, ekonomičnosti i estetike. 
+  Dodatna prednost je široka ponuda boja i dekora, što omogućava usklađivanje sa različitim stilovima enterijera i eksterijera. 
+
+  Ovaj profil je optimalan izbor za one koji žele dobru toplotnu zaštitu i savremeni izgled prozora po povoljnoj ceni.`,
+      features: [
+        "Dubina ugradnje rama: 76 mm",
+        "6-komorna tehnologija",
+        "Poboljšana toplotna izolacija",
+        "Mogućnost dvostrukog i trostrukog zastakljivanja",
+        "Visoka energetska efikasnost",
+        "Zvučna izolacija do 47 dB",
+        "Širok izbor dekora i boja",
+        "Pouzdana sigurnost i stabilnost",
+        "Moderan dizajn sa uskim vidnim površinama",
+      ],
+    },
+    {
+      id: "70",
+      title: "70mm - Trocal 70 CL – 5 komora",
+      img: mm70,
+      desc: "Praktičan i cenovno povoljan sistem za standardne zahteve.",
+      details: `Pri izboru prozora ne bi trebalo da pristajete na kompromis, jer su sigurnost i udobnost odrednice današnjeg kvaliteta življenja.
+
+  Prozori iz Trocal 70CL – 5 komora, Vam nude proizvod sa viškom vrednosti. Koncipirani po aktuelnom stanju tehnike pružaju mnoge mogućnosti individualnog uređenja.
+
+  Izborom Trocal 70 CL – 5 komora, vidno ćete uštedeti na troškovima grejanja i povećati ušuškanost u Vašim prostorijama. Petokomorna tehnologija i dubina ugradnje od 70 mm osetno doprinose toplotnoj zaštiti. Integrisanjem stakla u ovaj sistem, dobija se zvučna izolacija koja bolje upija i odbija zvučne talase.
+
+  Dubina ugradnje od 70 mm i osa od 13 mm pružaju znatnu protivprovalnu zaštitu. Obijanje prozora je otežano dubinom ugradnje, koja omogućava deblje zastakljivanje. U ovaj sistem se mogu ugraditi sigurnosni okovi, koji dublje naležu u štok od uobičajenog.
+
+  Prethodnik CL sistema, pri čemu CL označava “classic” i klasičan izgled profila, je širom sveta prodavan u milionima primeraka. Ovaj sistem može bez problema da iznese dvostruka i trostruka stakla. Ispunjava zahteve tržišta i za Vas predstavlja sigurnu kupovinu.`,
+      features: [
+        "Visoka toplotna izolacija Uf-vrednost 1,3 W/(m²K)",
+        "Zvučna izolacija do 45 dB",
+        "Dubina ugradnje 70 mm",
+        "5-komorna tehnologija",
+        "Dostupna rešenja protoka vazduha",
+        "Moderan, klasičan dizajn",
+        "Širok izbor dekora drveta i boja",
+        "Dodatna sigurnost sa 13 mm osom",
+        "Poboljšana statika",
+      ],
+    },
+    {
+      id: "88",
+      title: "88mm - TROCAL srednje zaptivanje – standard",
+      img: mm88,
+      desc: "Premium PVC sistem sa naprednim izolacionim svojstvima.",
+      details: `Budućnost je stigla – velike površine prozora, elegantan dizajn, visok stepen zvučne i toplotne izolacije kao i izvanredna sigurnost – inovativan prozor TROCAL 88 ispunjava sve današnje i buduće zahteve. 
+
+  Ovaj PVC prozor sa dubinom ugradnje od 88 mm nudi zahvaljujući modularnosti i upgrade tehnologiji najviši stepen rentabilnosti i individualnosti. 
+
+  Pomoću visoko stabilne konstrukcije profila, omogućena je ugradnja trostrukih i sigurnosnih stakala velikih površina, do maksimalne debljine 56 mm. Time se postižu izuzetne vrednosti zvučne izolacije i maksimalni komfor. 
+
+  Pozitivan efekat predstavljaju solarni dobici i smanjenje potrošnje energije, naročito zimi. 
+  Nov TROCAL 88, sedmokomorni sistem sa srednjim zaptivanjem, dostiže u standardnoj izradi visoke energetske zahteve pasivnih kuća. Koeficijent prolaza toplote od Uf = 0,95 W/(m²K) postiže se već sa paketom stakla debljine 48 mm, a sa dodatnim termo-ulošcima dostiže i Uf = 0,88 W/(m²K). 
+
+  Program TROCAL boja i dekora nudi širok izbor – od klasične bele, preko dekora drveta do univerzalnih i metalik boja. 
+  Naše greenline načelo: energetski efikasni prozorski sistemi, stabilizatori u svežem materijalu bez učešća olova i inteligentan koncept recikliranja, pružaju dodatnu dugotrajnost profila.`,
+      features: [
+        "Dubina ugradnje: 88 mm",
+        "7-komorna tehnologija",
+        "Uf-vrednost do 0,95 W/(m²K), uz termo-uloške do 0,88 W/(m²K)",
+        "Pogodan za pasivne kuće (ift smernica WA-15/2)",
+        "Mogućnost trostrukog i sigurnosnog stakla do 56 mm",
+        "Visoka zvučna izolacija",
+        "Velike staklene površine za maksimalnu svetlost",
+        "Izvanredna protivprovalna zaštita",
+        "Širok izbor boja i dekora (PVC bela, dekor folije, metalik boje)",
+        "Jednostavno održavanje, duga trajnost",
+      ],
+    },
+  ];
+
+  const handleSelect = (item) => {
+    setSelectedSystem(item);
+    if (isMobile) {
+      setShowModal(true);
+    }
+  };
+
+  return (
+    <Card className="shadow-lg border-0 rounded-4">
+      <Card.Body>
+        <div className="d-flex align-items-center justify-content-between mb-2">
+          <Card.Title className="mb-0 text-primary fw-bold">
+            PVC sistemi prozora i ulaznih vrata
+          </Card.Title>
+          <Badge bg="primary">Top izbor</Badge>
+        </div>
+        <Card.Text className="text-secondary">
+          Naši PVC sistemi pružaju odličnu termo i zvučnu izolaciju.
+        </Card.Text>
+
+        {/* Kartice */}
+        <Row xs={1} md={1} lg={3} className="g-4">
+          {systems.map((item) => (
+            <Col key={item.id}>
+              <Card
+                className={`h-100 border-0 shadow-lg rounded-4 ${
+                  selectedSystem?.id === item.id ? "border border-primary" : ""
+                }`}
+              >
+                <Card.Img
+                  variant="top"
+                  src={item.img}
+                  alt={item.title}
+                  style={{ height: "250px", objectFit: "contain" }}
+                />
+                <Card.Body>
+                  <Card.Title className="text-primary fw-bold">{item.title}</Card.Title>
+                  <Card.Text className="text-secondary">{item.desc}</Card.Text>
+                  <Button
+                    variant="dark"
+                    size="sm"
+                    onClick={() => handleSelect(item)}
+                  >
+                    {selectedSystem?.id === item.id ? "Odabrano" : "Prikaži detalje"}
+                  </Button>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
+        </Row>
+
+        {/* Detalji za desktop */}
+        {!isMobile && selectedSystem && (
+          <Card className="mt-5 border-0 shadow rounded-4">
+            <Card.Body>
+              <Row>
+                <Col lg={5} className="d-flex align-items-center">
+                  <Card.Img
+                    src={selectedSystem.img}
+                    alt={selectedSystem.title}
+                    style={{ maxHeight: "350px", objectFit: "contain" }}
+                  />
+                </Col>
+                <Col lg={7}>
+                  <h3 className="fw-bold text-dark">{selectedSystem.title}</h3>
+                  <p className="text-secondary" style={{ whiteSpace: "pre-line" }}>
+                    {selectedSystem.details}
+                  </p>
+                  <h5 className="fw-bold mt-4">Karakteristike:</h5>
+                  <ListGroup className="mb-3">
+                    {selectedSystem.features.map((f, i) => (
+                      <ListGroup.Item key={i}>{f}</ListGroup.Item>
+                    ))}
+                  </ListGroup>
+                </Col>
+              </Row>
+            </Card.Body>
+          </Card>
+        )}
+
+        {/* Modal za mobilni */}
+        {isMobile && selectedSystem && (
+          <Modal show={showModal} onHide={() => setShowModal(false)} fullscreen>
+            <Modal.Header closeButton>
+              <Modal.Title>{selectedSystem.title}</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <Card.Img
+                src={selectedSystem.img}
+                alt={selectedSystem.title}
+                style={{ maxHeight: "250px", objectFit: "contain", marginBottom: "1rem" }}
+              />
+              <p className="text-secondary" style={{ whiteSpace: "pre-line" }}>
+                {selectedSystem.details}
+              </p>
+              <h5 className="fw-bold mt-4">Karakteristike:</h5>
+              <ListGroup>
+                {selectedSystem.features.map((f, i) => (
+                  <ListGroup.Item key={i}>{f}</ListGroup.Item>
+                ))}
+              </ListGroup>
+            </Modal.Body>
+          </Modal>
+        )}
+      </Card.Body>
+    </Card>
+  );
+};
+
+export default PVCSystems;
+</file>
+
+<file path="src/components/products/SlidingSystems.jsx">
+import React from "react";
+import { Card, Button, Row, Col, Image, ListGroup } from "react-bootstrap";
+import klizni from "../../assets/klizni.jpg";
+
+const SlidingSystems = () => {
+  return (
+    <Card className="shadow-lg border-0 rounded-4 p-3">
+      <Row className="align-items-center g-4">
+        {/* Leva strana - slika */}
+        <Col md={6}>
+          <Image
+            src={klizni}
+            alt="Uskocno-klizni sistem"
+            fluid
+            rounded
+            className="shadow-sm"
+          />
+        </Col>
+
+        {/* Desna strana - tekst */}
+        <Col md={6}>
+          <Card.Body>
+            <Card.Title className="fs-3 fw-bold mb-3 text-primary">
+              Uskocno-klizni sistemi (PSK)
+            </Card.Title>
+            <Card.Text className="text-muted">
+              Klizno-otklopni sustavi omogućavaju kombinaciju praktičnosti
+              kliznih vrata i odlične izolacije. Idealno rješenje za terase i
+              balkone.
+            </Card.Text>
+
+            <Card.Text>
+              <strong>MACO Move SK – sa sigurnošću veći komfor</strong>
+              <br />
+              Realizacija visokih kliznih elemenata do <b>200 kg</b> od PVC-a,
+              drva ili aluminija, uz sigurnost i pouzdanu protuprovalnu zaštitu.
+            </Card.Text>
+
+            <h5 className="mt-4">Prednosti za korisnike:</h5>
+            <ListGroup variant="flush" className="mb-3">
+              <ListGroup.Item>
+                <b>Komfor uz minimalno održavanje</b> – lagano i sigurno
+                otvaranje i zatvaranje velikih vrata bez napora.
+              </ListGroup.Item>
+              <ListGroup.Item>
+                <b>Postojana kvaliteta</b> – četkice za čišćenje održavaju
+                kotačiće i produžuju vek trajanja.
+              </ListGroup.Item>
+              <ListGroup.Item>
+                <b>Integrirana sigurnost</b> – dodatna protuprovalna zaštita i
+                bezbrižno prozračivanje.
+              </ListGroup.Item>
+            </ListGroup>
+          </Card.Body>
+        </Col>
+      </Row>
+    </Card>
+  );
+};
+
+export default SlidingSystems;
+</file>
+
+<file path="src/components/SingleSubject.jsx">
+import React from 'react';
+import { Card } from 'react-bootstrap';
+
+//Props je objekat koji sadrži sve prosleđene vrednosti (properties)
+const SingleSubject = (props) => {
+    const { title, content } = props.subject;
+
+    return (
+        <Card className="subject-card">
+            <Card.Body>
+                <Card.Title>Predmet: {title}</Card.Title>
+                <Card.Subtitle className="mb-2 text-muted">Opis:</Card.Subtitle>
+                <Card.Text>{content}</Card.Text>
+            </Card.Body>
+        </Card>
+    );
+};
+
+export default SingleSubject;
+</file>
+
+<file path="src/index.css">
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: top;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #000000;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+</file>
+
+<file path="src/main.jsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+</file>
+
+<file path="src/pages/AboutPage.jsx">
+import React from 'react';
+
+import { Container, Row, Col, Card, Image, Button } from "react-bootstrap";
+import heroImg from "../assets/88mm.jpg"; 
+import teamImg from "../assets/88mm.jpg";
+import missionImg from "../assets/88mm.jpg";
+import valuesImg from "../assets/88mm.jpg";
+import video from "../assets/gostilje.mp4";
+
+const AboutPage = () => {
+  return (
+    <>
+      {/* Hero sekcija */}
+      <div
+        className="text-center text-white d-flex align-items-center justify-content-center"
+        style={{
+          backgroundImage: `url(${heroImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          height: "60vh",
+        }}
+      >
+        <div className="bg-dark bg-opacity-50 p-4 rounded">
+          <h1 className="display-4 fw-bold">O nama</h1>
+          <p className="lead">
+            Mi gradimo rešenja koja inspirišu i povezuju ljude.
+          </p>
+          <Button variant="light" size="lg">
+            Kontaktiraj nas
+          </Button>
+        </div>
+      </div>
+
+      {/* Sekcija - O nama */}
+      <Container className="py-5">
+        <Row className="align-items-center g-4">
+          <Col md={6}>
+            <h2 className="fw-bold mb-3">Ko smo mi?</h2>
+            <p>
+              Naša kompanija je posvećena inovacijama i kvalitetu. 
+              Sa dugogodišnjim iskustvom u industriji, 
+              težimo da pružimo najbolja rešenja za naše klijente. 
+              Naš tim kombinuje stručnost i kreativnost kako bi stvorio proizvode 
+              koji ne samo da zadovoljavaju potrebe tržišta, 
+              već i inspirišu zajednice širom sveta.
+            </p>
+            <p>
+              Verujemo da su poverenje, transparentnost i predanost ključ uspeha.
+            </p>
+          </Col>
+          <Col md={6} className="text-center">
+            <video className="w-100" autoPlay loop muted>
+                <source
+                    src={video}
+                    alt="Gostilje"
+                    type="video/mp4"
+                    allowFullScreen
+                    className="shadow-lg fluid rounded"
+                    width="200" 
+                    height="400"
+                />
+            </video>
+          </Col>
+        </Row>
+      </Container>
+
+      {/* Sekcija - Naša misija i vrednosti */}
+      <Container className="py-5">
+        <h2 className="fw-bold text-center mb-4">Naša misija i vrednosti</h2>
+        <Row className="g-4">
+          <Col md={4}>
+            <Card className="h-100 shadow-sm border-0 rounded-4 text-center p-3">
+              <Card.Img
+                variant="top"
+                src={missionImg}
+                className="rounded-3 mb-3"
+              />
+              <Card.Body>
+                <Card.Title>Naša misija</Card.Title>
+                <Card.Text>
+                  Težimo da unapredimo živote kroz inovacije, 
+                  kvalitetne proizvode i održiva rešenja.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col md={4}>
+            <Card className="h-100 shadow-sm border-0 rounded-4 text-center p-3">
+              <Card.Img
+                variant="top"
+                src={valuesImg}
+                className="rounded-3 mb-3"
+              />
+              <Card.Body>
+                <Card.Title>Naše vrednosti</Card.Title>
+                <Card.Text>
+                  Integritet, poverenje i posvećenost klijentima su temelji
+                  našeg rada.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col md={4}>
+            <Card className="h-100 shadow-sm border-0 rounded-4 text-center p-3">
+              <Card.Img
+                variant="top"
+                src={teamImg}
+                className="rounded-3 mb-3"
+              />
+              <Card.Body>
+                <Card.Title>Naš tim</Card.Title>
+                <Card.Text>
+                  Naši ljudi su srce kompanije – posvećeni, kreativni i spremni
+                  da grade budućnost.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </Container>
+
+      {/* Footer deo */}
+      <div className="bg-dark text-white text-center py-4">
+        <p className="mb-0">
+          © {new Date().getFullYear()} Naša kompanija. Sva prava zadržana.
+        </p>
+      </div>
+    </>
+  );
+};
+
+export default AboutPage;
+</file>
+
+<file path="src/pages/ContactPage.jsx">
+import React from "react";
+import { Container, Row, Col, Card } from "react-bootstrap";
+
+const ContactPage = () => {
+  return (
+    <Container className="mt-5 mb-5">
+      {/* Naslov */}
+      <Row className="text-center mb-5">
+        <Col>
+          <h1 className="fw-bold">Kontaktirajte nas</h1>
+          <p className="text-muted">
+            Uvek smo tu da odgovorimo na vaša pitanja i ponudimo najbolje
+            rešenje za vaš dom.
+          </p>
+        </Col>
+      </Row>
+
+      {/* Kontakt informacije */}
+      <Row className="g-4 mb-5">
+        <Col md={4}>
+          <Card className="h-100 shadow-sm border-0 text-center">
+            <Card.Body>
+              <Card.Title>Email</Card.Title>
+              <Card.Text>
+                <a href="mailto:micaamiks@gmail.com">micaamiks@gmail.com</a>
+              </Card.Text>
+            </Card.Body>
+          </Card>
+        </Col>
+        <Col md={4}>
+          <Card className="h-100 shadow-sm border-0 text-center">
+            <Card.Body>
+              <Card.Title>Telefon</Card.Title>
+              <Card.Text>
+                +381 61 564 1680
+              </Card.Text>
+              <Card.Text>
+                +381 60 564 1680
+              </Card.Text>
+            </Card.Body>
+          </Card>
+        </Col>
+        <Col md={4}>
+          <Card className="h-100 shadow-sm border-0 text-center">
+            <Card.Body>
+              <Card.Title>Lokacija</Card.Title>
+              <Card.Text>Užice, Srbija</Card.Text>
+              <Card.Text>Vrela 7</Card.Text>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+
+      {/* Google mapa */}
+      <Row>
+        <Col>
+        {/* <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4890.346821409698!2d19.8576187!3d43.835155799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47582bc69e28363d%3A0x5eacbe89964abbf4!2sMiks%20Stolarija%20-%20ALU%20PVC!5e1!3m2!1sen!2srs!4v1758739758671!5m2!1sen!2srs" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> */}
+          <div className="ratio ratio-16x9 shadow-sm">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4890.346821409698!2d19.8576187!3d43.835155799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47582bc69e28363d%3A0x5eacbe89964abbf4!2sMiks%20Stolarija%20-%20ALU%20PVC!5e1!3m2!1sen!2srs!4v1758739758671!5m2!1sen!2srs"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Mapa lokacije"
+            ></iframe>
+          </div>
+        </Col>
+      </Row>
+    </Container>
+  );
+};
+
+export default ContactPage;
+</file>
+
+<file path="src/pages/HomePage.jsx">
+import React from 'react';
+import Home from "../components/Home.jsx";
+
+const HomePage = () => {
+    return (
+        <>
+          <Home/>
+        </>
+    );
+};
+
+export default HomePage;
+</file>
+
+<file path="src/pages/ne_zanima_nas/AllSubjects.jsx">
+import React, { useState, useEffect } from "react";
+import _axios from "../../axiosInstance.js"; // Axios instanca
+import { Container, Row, Col, Table, Card } from "react-bootstrap";
+import SingleSubject from "../../components/SingleSubject.jsx";
+
+const AllSubjects = () => {
+    const [subjects, setSubjects] = useState([]); // Lista predmeta
+    const [selectedSubject, setSelectedSubject] = useState(null); // Selektovani predmet
+
+    // Funkcija za skraćivanje teksta
+    const shortText = (text) => (text.length < 30 ? text : text.slice(0, 30) + "...");
+
+    // Učitavanje predmeta pri prvom renderovanju
+    useEffect(() => {
+        const fetchSubjects = async () => {
+            try {
+                const response = await _axios.get("/api/subjects");
+                console.log(response) // Logujemo podatke
+                // Strict mode moze da doprinese duplom pozivu zbog identifikacije promena
+                setSubjects(response.data); // Postavljamo podatke u state
+            } catch (error) {
+                console.error("Greška prilikom učitavanja predmeta:", error);
+            }
+        };
+
+        fetchSubjects();
+    }, []);
+
+    return (
+        <Container className="mt-4">
+            <h1 className="text-center mb-4">Predmeti</h1>
+
+            <Row>
+                {/* Tabela sa predmetima */}
+                <Col md={5}>
+                    <Table striped bordered hover responsive>
+                        <thead className="table-primary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Naslov</th>
+                            <th>Sadržaj</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {subjects.map((subject) => (
+                            <tr key={subject.id} onClick={() => setSelectedSubject(subject)} style={{ cursor: "pointer" }}>
+                                <td>{subject.id}</td>
+                                <td>{subject.title}</td>
+                                <td>{shortText(subject.content)}</td>
+                            </tr>
+                        ))}
+                        </tbody>
+                    </Table>
+                </Col>
+
+                {/* Prikaz selektovanog predmeta */}
+
+                <Col md={7}>
+                    {/* null && string value = null */}
+                    {/* !null && string value = string value */}
+                    {/* false && string value = fa */}
+                    {/* true && string value = string value */}
+                    {selectedSubject && (
+                        <SingleSubject subject={selectedSubject} />
+                    )}
+                </Col>
+            </Row>
+        </Container>
+    );
+};
+
+export default AllSubjects;
+</file>
+
+<file path="src/pages/ne_zanima_nas/LoginPage.jsx">
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import _axios from '../../axiosInstance'; // Axios instanca
+
+const LoginPage = () => {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
+    const navigate = useNavigate();
+
+    const login = async (event) => {
+        event.preventDefault();
+        try {
+            const response = await _axios.post('/api/users/login', {
+                username,
+                password,
+            });
+            console.log(response) // Da bismo videli odgovor i u konzoli
+            localStorage.setItem('jwt', response.data.jwt);
+            navigate('/subjects');
+        } catch (error) {
+            setErrorMessage('Neispravno korisničko ime ili lozinka!');
+            console.error('Login failed', error);
+        }
+    };
+    /** Potpuno analogna stvar, koriscenjem Promise-a
+     * const login = (event) => {
+     *     event.preventDefault();
+     *
+     *     _axios.post('/api/users/login', { username, password })
+     *         .then(response => {
+     *             localStorage.setItem('jwt', response.data.jwt);
+     *             navigate('/subjects');
+     *         })
+     *         .catch(error => {
+     *             setErrorMessage('Neispravno korisničko ime ili lozinka!');
+     *             console.error('Login failed', error);
+     *         });
+     * };
+     */
+
+    return (
+        <div className="container d-flex justify-content-center align-items-center vh-100">
+            <div className="col-md-4">
+                <div className="card p-4 shadow">
+                    <h2 className="text-center mb-4">Prijava na sistem</h2>
+
+                    {errorMessage && <div className="alert alert-danger">{errorMessage}</div>}
+
+                    <form onSubmit={login}>
+                        <div className="mb-3">
+                            <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Unesite korisničko ime"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="mb-3">
+                            <input
+                                type="password"
+                                className="form-control"
+                                placeholder="Unesite lozinku"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <button type="submit" className="btn btn-primary w-100">Prijavi se</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default LoginPage;
+</file>
+
+<file path="src/pages/ProductsPage.css">
+/* Tabs container */
+#products-tabs.nav-pills .nav-link {
+  color: #000; /* tekst tabova crn */
+  border-radius: 8px;
+  font-size: 1.1rem;
+  padding: 10px 18px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover efekat */
+#products-tabs.nav-pills .nav-link:hover {
+  background-color: #f1f1f1;
+  color: #000;
+}
+
+/* Aktivni tab */
+#products-tabs.nav-pills .nav-link.active {
+  background-color: #000; /* aktivni tab crni */
+  color: #fff; /* tekst beo */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Dodaj malo razmaka između tabova */
+#products-tabs.nav-pills .nav-item {
+  margin: 0 6px;
+}
+
+@media (max-width: 768px) {
+  #products-tabs.nav-pills {
+    flex-direction: column; /* kolona umesto reda */
+    align-items: center; /* centriraj */
+  }
+
+  #products-tabs.nav-pills .nav-item {
+    width: 100%; /* svaki tab zauzima celu širinu */
+    margin: 4px 0; /* razmak između */
+  }
+
+  #products-tabs.nav-pills .nav-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+#products-tabs.nav-pills {
+  flex-wrap: wrap; /* dozvoli prelamanje */
+}
+</file>
+
+<file path="src/pages/ProductsPage.jsx">
+import React from "react";
+import { Container, Row, Col, Tabs, Tab } from "react-bootstrap";
+import PVCSystems from "../components/products/PVCSystems";
+import AluminumSystems from "../components/products/AluminumSystems";
+import Panels from "../components/products/Panels";
+import SlidingSystems from "../components/products/SlidingSystems";
+import Accessories from "../components/products/Accessories";
+import './ProductsPage.css';
+
+const ProductsPage = () => {
+  return (
+    <Container fluid className="py-5 bg-light h-100">
+      {/* Hero sekcija */}
+      <Row className="text-top mb-5">
+        <Col>
+          <h1 className="fw-bold display-5 text-primary mb-3">
+            Naši proizvodi
+          </h1>
+          <p className="text-secondary fs-5">
+            Pogledajte naše osnovne kategorije i pronađite rešenje koje vam
+            odgovara.
+          </p>
+          <div
+            className="mx-auto mt-4"
+            style={{ width: "80px", height: "4px", backgroundColor: "#000000ff" }}
+          />
+        </Col>
+      </Row>
+
+      {/* Navigacija sa tabovima */}
+      <Row>
+        <Col>
+          <Tabs
+            defaultActiveKey="pvc"
+            id="products-tabs"
+            className="mb-4 justify-content-center fw-bold"
+            fill
+            variant="pills"
+          >
+            <Tab eventKey="pvc" title="PVC sistemi">
+              <div className="pt-4">
+                <PVCSystems />
+              </div>
+            </Tab>
+
+            <Tab eventKey="aluminum" title="Aluminijumski sistemi">
+              <div className="pt-4">
+                <AluminumSystems />
+              </div>
+            </Tab>
+
+            <Tab eventKey="panels" title="Paneli">
+              <div className="pt-4">
+                <Panels />
+              </div>
+            </Tab>
+
+            <Tab eventKey="sliding" title="Uskocno-klizni sistemi">
+              <div className="pt-4">
+                <SlidingSystems />
+              </div>
+            </Tab>
+
+            <Tab eventKey="accessories" title="Roletne & ostalo">
+              <div className="pt-4">
+                <Accessories />
+              </div>
+            </Tab>
+          </Tabs>
+        </Col>
+      </Row>
+    </Container>
+  );
+};
+
+
+export default ProductsPage;
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>
