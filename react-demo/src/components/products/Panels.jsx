@@ -1,122 +1,119 @@
-import { Card, Button, Row, Col } from "react-bootstrap";
-import { CheckCircle } from "react-bootstrap-icons";
+import { ArrowUpRight, CheckCircleFill, Download } from "react-bootstrap-icons";
 import aluKatalog from "../../assets/katalog_ALU.pdf";
 import alu from "../../assets/alupanel.png";
 import pvc from "../../assets/pvcpanel.png";
 
+const benefits = [
+  "Širok izbor dizajna — od minimalističkih linija do dekorisanih panela",
+  "Dugotrajnost i otpornost — kvalitetni materijali otporni na spoljne uslove",
+  "Energetska efikasnost — dobra toplotna i zvučna izolacija",
+  "Jednostavno održavanje — lako čišćenje, niski troškovi",
+];
 
 const Panels = () => {
   return (
-    <div className="py-5">
-      {/* HERO */}
-      <div className="text-center mb-5">
-        <h2 className="fw-bold text-primary mb-3">
-          PVC i aluminijumski paneli
-        </h2>
-        <p className="text-muted fs-6 mx-auto" style={{ maxWidth: "700px" }}>
-          Paneli za vrata i prozore predstavljaju savršen spoj estetike,
-          funkcionalnosti i dugotrajnosti. Bilo da preferirate klasičan ili
-          moderan dizajn, naši paneli se prilagođavaju svakom prostoru i daju
-          poseban pečat vašem domu ili poslovnom objektu.
+    <div>
+      <div className="p-section-head">
+        <div>
+          <span className="eyebrow">Paneli za vrata</span>
+          <h2 className="section-title mt-2">
+            PVC i aluminijumski paneli — <br />prvi utisak vašeg doma.
+          </h2>
+        </div>
+        <p className="lead">
+          Ulazna vrata su prvo što gost vidi. Naši paneli spajaju estetiku,
+          funkcionalnost i dugotrajnost — bilo klasika ili moderan dizajn.
         </p>
       </div>
 
-      {/* PVC vs ALU */}
-      <Row className="g-4 mb-5">
-        <Col md={6}>
-          <Card className="border-0 shadow-sm h-100 rounded-4 overflow-hidden">
-            <div className="product-img-box product-img-box-lg">
-              <img src={pvc} alt="PVC paneli" />
-            </div>
-            <Card.Body className="p-4 text-center">
-              <h5 className="fw-bold text-secondary mb-3">PVC paneli</h5>
-              <p className="text-muted fs-6">
-                Laki za održavanje, energetski efikasni i dostupni u širokoj paleti
-                dezena i boja. Idealno rešenje za domove koji traže
-                dugotrajnost i estetiku.
-              </p>
-              <Button
-                variant="dark"
+      <div className="p-grid p-grid--2">
+        <article className="p-card">
+          <div className="p-card__media p-card__media--tall">
+            <img src={pvc} alt="PVC paneli" loading="lazy" />
+          </div>
+          <div className="p-card__body">
+            <span className="p-card__kicker">Za dom</span>
+            <h3 className="p-card__title">PVC paneli</h3>
+            <p className="p-card__text">
+              Laki za održavanje, energetski efikasni, dostupni u širokoj
+              paleti dezena i boja. Idealno rešenje za domove koji traže
+              dugotrajnost i estetiku.
+            </p>
+            <div className="p-card__actions">
+              <a
                 href="http://www.calcacak.rs/pvc.html"
                 target="_blank"
+                rel="noreferrer"
+                className="btn-brand-outline btn-sm-pill"
               >
-                Pogledajte PVC panele
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col md={6}>
-          <Card className="border-0 shadow-sm h-100 rounded-4 overflow-hidden">
-            <div className="product-img-box product-img-box-lg">
-              <img src={alu} alt="ALU paneli" />
+                Pogledajte kolekciju <ArrowUpRight />
+              </a>
             </div>
-            <Card.Body className="p-4 text-center">
-              <h5 className="fw-bold text-secondary mb-3">ALU paneli</h5>
-              <p className="text-muted fs-6">
-                Moderan izgled, otpornost na vremenske uslove i mogućnost
-                sofisticiranih dizajnerskih rešenja za poslovne i stambene
-                objekte.
-              </p>
-              <Button variant="dark" href={aluKatalog} download>
-                Preuzmite ALU katalog
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+          </div>
+        </article>
 
-      {/* Prednosti */}
-      <div className="mb-5">
-        <h4 className="fw-bold text-secondary mb-4 text-center">
-          Zašto odabrati naše panele?
-        </h4>
-        <Row className="g-4 text-center">
-          {[
-            "Širok izbor dizajna – od minimalističkih linija do dekorisanih panela.",
-            "Dugotrajnost i otpornost – kvalitetni materijali otporni na uslove.",
-            "Energetska efikasnost – toplotna i zvučna izolacija.",
-            "Jednostavno održavanje – lako čišćenje i niski troškovi.",
-          ].map((text, i) => (
-            <Col md={3} sm={6} key={i}>
-              <div className="d-flex flex-column align-items-center">
-                <CheckCircle className="text-primary fs-2 mb-2" />
-                <p className="text-muted fs-6">{text}</p>
-              </div>
-            </Col>
-          ))}
-        </Row>
+        <article className="p-card">
+          <div className="p-card__media p-card__media--tall">
+            <img src={alu} alt="ALU paneli" loading="lazy" />
+          </div>
+          <div className="p-card__body">
+            <span className="p-card__kicker">Za savremen izgled</span>
+            <h3 className="p-card__title">Aluminijumski paneli</h3>
+            <p className="p-card__text">
+              Moderan izgled, otpornost na vremenske uslove i mogućnost
+              sofisticiranih dizajnerskih rešenja za poslovne i stambene
+              objekte.
+            </p>
+            <div className="p-card__actions">
+              <a href={aluKatalog} download className="btn-brand btn-sm-pill">
+                <Download /> Preuzmite ALU katalog
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
 
-      {/* Info sekcije */}
-      <Row className="g-4">
-        <Col md={6}>
-          <Card className="border-0 shadow-sm rounded-4 h-100">
-            <Card.Body>
-              <h5 className="fw-bold text-secondary mb-3">Mogućnosti prilagođavanja</h5>
-              <p className="text-muted">
-                Dostupni u različitim bojama, dezenima i obradama – mat, sjaj,
-                drvo dekor, 3D efekti. Opcije staklenih umetaka, inox dodataka i
-                reljefnih detalja omogućavaju da svaki panel bude unikatan.
-              </p>
-            </Card.Body>
-          </Card>
-        </Col>
+      <div className="p-subsection" style={{ marginTop: "4rem" }}>
+        <div className="p-subhead">
+          <h3 className="p-subhead__title">Zašto naši paneli</h3>
+          <p className="p-subhead__text">
+            Nezavisno od toga da li birate PVC ili aluminijum, panele biramo po
+            istim kriterijumima.
+          </p>
+        </div>
+        <div className="p-benefits">
+          {benefits.map((b) => (
+            <div key={b} className="p-benefit">
+              <CheckCircleFill className="p-benefit__icon" />
+              <span>{b}</span>
+            </div>
+          ))}
+        </div>
+      </div>
 
-        <Col md={6}>
-          <Card className="border-0 shadow-sm rounded-4 h-100">
-            <Card.Body>
-              <h5 className="fw-bold text-secondary mb-3">Tehničke karakteristike</h5>
-              <ul className="text-muted fs-6 mb-0">
-                <li>Debljina panela: 24mm – 36mm</li>
-                <li>Otpornost na UV zrake i vlagu</li>
-                <li>Izrada po meri i zahtevima projekta</li>
-                <li>Kompatibilnost sa različitim sistemima vrata i prozora</li>
-              </ul>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <div className="p-subsection" style={{ marginTop: "3rem" }}>
+        <div className="p-info-grid">
+          <div className="p-info-card">
+            <div className="p-info-card__label">Mogućnosti</div>
+            <h4 className="p-info-card__title">Prilagođavanje po projektu</h4>
+            <p>
+              Dostupni u različitim bojama, dezenima i obradama — mat, sjaj,
+              drvo dekor, 3D efekti. Staklene umetke, inox dodatke i reljefne
+              detalje kombinujemo po želji.
+            </p>
+          </div>
+          <div className="p-info-card">
+            <div className="p-info-card__label">Tehnički podaci</div>
+            <h4 className="p-info-card__title">Karakteristike</h4>
+            <ul>
+              <li>Debljina: 24 — 36 mm</li>
+              <li>Otpornost na UV zrake i vlagu</li>
+              <li>Izrada po meri i zahtevima projekta</li>
+              <li>Kompatibilnost sa različitim sistemima</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

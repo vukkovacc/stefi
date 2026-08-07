@@ -1,85 +1,520 @@
-/* Tabs container */
-#products-tabs.nav-pills .nav-link {
-  color: #000; /* tekst tabova crn */
-  border-radius: 8px;
+/* ============================================
+   Products hero
+   ============================================ */
+
+.products {
+  background: var(--paper);
+}
+
+.products-hero {
+  background: var(--ink-900);
+  color: #fff;
+  padding: calc(var(--nav-h) + clamp(3rem, 6vw, 5rem)) 0 clamp(4rem, 8vw, 6rem);
+}
+
+.products-hero__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+}
+
+.products-hero__title {
+  color: #fff;
+  margin: 1rem 0 1.25rem;
+  max-width: 18ch;
+}
+
+.products-hero__title em {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.products-hero__lead {
+  color: rgba(255, 255, 255, 0.75);
   font-size: 1.1rem;
-  padding: 10px 18px;
-  transition: all 0.2s ease-in-out;
+  max-width: 60ch;
+  margin: 0;
 }
 
-/* Hover efekat */
-#products-tabs.nav-pills .nav-link:hover {
-  background-color: #f1f1f1;
-  color: #000;
+/* ============================================
+   Segmented tabs
+   ============================================ */
+
+.products-tabs-wrap {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 500;
+  background: rgba(250, 250, 247, 0.92);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
 }
 
-/* Aktivni tab */
-#products-tabs.nav-pills .nav-link.active {
-  background-color: #000; /* aktivni tab crni */
-  color: #fff; /* tekst beo */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+.products-tabs {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-/* Dodaj malo razmaka između tabova */
-#products-tabs.nav-pills .nav-item {
-  margin: 0 6px;
+.products-tabs::-webkit-scrollbar {
+  display: none;
 }
 
-@media (max-width: 768px) {
-  #products-tabs.nav-pills {
-    flex-direction: column; /* kolona umesto reda */
-    align-items: center; /* centriraj */
+.products-tab {
+  position: relative;
+  padding: 1.2rem 1.25rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink-500);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.products-tab:hover {
+  color: var(--ink-900);
+}
+
+.products-tab.is-active {
+  color: var(--ink-900);
+}
+
+.products-tab__underline {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand-500);
+  border-radius: 2px;
+}
+
+/* ============================================
+   Content wrap
+   ============================================ */
+
+.products-content {
+  padding: clamp(3rem, 6vw, 5rem) 0 var(--space-9);
+}
+
+/* ============================================
+   Shared product card system
+   ============================================ */
+
+.p-section-head {
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+.p-section-head p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .p-section-head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
   }
-
-  #products-tabs.nav-pills .nav-item {
-    width: 100%; /* svaki tab zauzima celu širinu */
-    margin: 4px 0; /* razmak između */
-  }
-
-  #products-tabs.nav-pills .nav-link {
-    width: 100%;
-    text-align: center;
-  }
 }
 
-#products-tabs.nav-pills {
-  flex-wrap: wrap; /* dozvoli prelamanje */
+.p-grid {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
 }
 
-/* Zajednički okvir za slike proizvoda - drzi sve kartice na istoj visini
-   bez obzira na format/dimenzije originalne slike */
-.product-img-box {
-  height: 320px;
-  background: #f4f6f6;
+.p-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.p-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.p-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1100px) {
+  .p-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .p-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .p-grid--2,
+  .p-grid--3,
+  .p-grid--4 { grid-template-columns: 1fr; }
+}
+
+.p-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 100%;
+  transition: transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--line-strong);
+}
+
+.p-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--paper-warm);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem;
   overflow: hidden;
 }
 
-.product-img-box img {
+.p-card__media--tall {
+  aspect-ratio: 3 / 4;
+}
+
+.p-card__media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  padding: 12%;
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.product-img-box-lg {
-  height: 420px;
+.p-card:hover .p-card__media img {
+  transform: scale(1.04);
 }
 
-.product-img-box-sm {
-  height: 240px;
+.p-card__body {
+  padding: 1.6rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.4rem;
 }
 
-@media (max-width: 992px) {
-  .product-img-box { height: 260px; }
-  .product-img-box-lg { height: 320px; }
-  .product-img-box-sm { height: 210px; }
+.p-card__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+  font-weight: 600;
 }
 
-@media (max-width: 576px) {
-  .product-img-box { height: 220px; }
-  .product-img-box-lg { height: 260px; }
-  .product-img-box-sm { height: 180px; }
+.p-card__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  margin: 0.1rem 0 0.5rem;
+  color: var(--ink-900);
+}
+
+.p-card__text {
+  color: var(--ink-500);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+.p-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+/* ============================================
+   Detail panel (PVC) — after card select
+   ============================================ */
+
+.p-detail {
+  margin-top: 3rem;
+  padding: 2.5rem;
+  background: var(--paper-warm);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.p-detail__media {
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-detail__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10%;
+}
+
+.p-detail__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--ink-900);
+  margin: 0 0 1rem;
+}
+
+.p-detail__text {
+  color: var(--ink-500);
+  line-height: 1.65;
+  white-space: pre-line;
+  margin-bottom: 1.5rem;
+}
+
+.p-detail__features-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+  margin: 0 0 0.75rem;
+}
+
+.p-detail__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 1.5rem;
+}
+
+.p-detail__features li {
+  color: var(--ink-700);
+  font-size: 0.94rem;
+  padding-left: 1.35rem;
+  position: relative;
+  line-height: 1.4;
+}
+
+.p-detail__features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand-500);
+}
+
+@media (max-width: 900px) {
+  .p-detail {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+  .p-detail__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Subsections inside a tab (Accessories layout)
+   ============================================ */
+
+.p-subsection {
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+}
+
+.p-subsection + .p-subsection {
+  margin-top: 4rem;
+}
+
+.p-subhead {
+  margin: 0 0 1.5rem;
+}
+
+.p-subhead__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  color: var(--ink-900);
+  margin: 0 0 0.35rem;
+  line-height: 1.15;
+}
+
+.p-subhead__text {
+  color: var(--ink-500);
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* ============================================
+   Sliding systems - featured wide card
+   ============================================ */
+
+.p-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  margin: 0 clamp(1rem, 3vw, 2.5rem);
+}
+
+.p-featured__media {
+  aspect-ratio: 4 / 3;
+  background: var(--paper-warm);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-featured__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8%;
+}
+
+.p-featured__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+  color: var(--ink-900);
+}
+
+.p-featured__list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.p-featured__list li {
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--ink-700);
+  line-height: 1.5;
+}
+
+.p-featured__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--brand-500);
+}
+
+.p-featured__list b {
+  color: var(--ink-900);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .p-featured {
+    grid-template-columns: 1fr;
+    padding: 1.75rem;
+    gap: 1.5rem;
+  }
+}
+
+/* Benefit list */
+.p-benefits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+}
+
+.p-benefit {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: var(--ink-700);
+  line-height: 1.5;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.p-benefit__icon {
+  color: var(--brand-500);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 800px) {
+  .p-benefits {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Info cards */
+.p-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.p-info-card {
+  padding: 2rem 2.25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.p-info-card__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.p-info-card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink-900);
+  margin: 0 0 0.75rem;
+}
+
+.p-info-card p,
+.p-info-card ul {
+  color: var(--ink-500);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.p-info-card ul {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+@media (max-width: 800px) {
+  .p-info-grid {
+    grid-template-columns: 1fr;
+  }
 }

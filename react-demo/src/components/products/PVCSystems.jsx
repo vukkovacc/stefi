@@ -1,202 +1,152 @@
-import React, { useState } from "react";
-import { Card, ListGroup, Badge, Row, Col, Button, Modal } from "react-bootstrap";
+import { useState } from "react";
 import mm70 from "../../assets/70mm.jpg";
 import mm76 from "../../assets/76mm.jpg";
 import mm88 from "../../assets/88mm.jpg";
 
+const systems = [
+  {
+    id: "76",
+    kicker: "Trocal 76",
+    title: "76 mm sa srednjim zaptivanjem",
+    img: mm76,
+    desc: "Moderan 6-komorni sistem sa dubinom ugradnje 76 mm i srednjim zaptivanjem — balans energetske efikasnosti, izolacije i sigurnosti.",
+    details: `Trocal 76 predstavlja savremen 6-komorni sistem sa dubinom ugradnje od 76 mm i srednjim zaptivanjem. Objedinjuje visok stepen energetske efikasnosti, zvučnu izolaciju i pouzdanu sigurnost. Fleksibilan izbor stakala, uključujući dvostruko i trostruko zastakljivanje.
+
+Savremen izgled + široka ponuda boja i dekora omogućava usklađivanje sa različitim stilovima enterijera i eksterijera.`,
+    features: [
+      "Dubina ugradnje: 76 mm",
+      "6-komorna tehnologija",
+      "Poboljšana toplotna izolacija",
+      "Dvostruko i trostruko staklo",
+      "Visoka energetska efikasnost",
+      "Zvučna izolacija do 47 dB",
+      "Širok izbor dekora i boja",
+      "Pouzdana sigurnost i stabilnost",
+    ],
+  },
+  {
+    id: "70",
+    kicker: "Trocal 70 CL",
+    title: "70 mm — klasik u 5 komora",
+    img: mm70,
+    desc: "Cenovno povoljan sistem za standardne zahteve. Petokomorna tehnologija i 70 mm dubina ugradnje za solidnu toplotnu zaštitu.",
+    details: `Trocal 70 CL – 5 komora nudi proizvod sa viškom vrednosti. Koncipiran po aktuelnom stanju tehnike, pruža mnoge mogućnosti individualnog uređenja.
+
+Petokomorna tehnologija i dubina ugradnje 70 mm osetno doprinose toplotnoj zaštiti. Osa od 13 mm pruža znatnu protivprovalnu zaštitu.
+
+CL označava "classic" — sistem je širom sveta prodavan u milionima primeraka. Podržava dvostruka i trostruka stakla.`,
+    features: [
+      "Uf ≈ 1,3 W/(m²K)",
+      "Zvučna izolacija do 45 dB",
+      "Dubina ugradnje: 70 mm",
+      "5-komorna tehnologija",
+      "Sigurnost sa 13 mm osom",
+      "Klasičan dizajn",
+      "Širok izbor dekora drveta i boja",
+      "Poboljšana statika",
+    ],
+  },
+  {
+    id: "88",
+    kicker: "Trocal 88",
+    title: "88 mm — pasivna kuća standard",
+    img: mm88,
+    desc: "Premium 7-komorni sistem sa naprednim izolacionim svojstvima. Dovoljan za standarde pasivnih kuća.",
+    details: `Velike površine prozora, elegantan dizajn, visok stepen zvučne i toplotne izolacije i izvanredna sigurnost — TROCAL 88 ispunjava sadašnje i buduće zahteve.
+
+Dubina ugradnje 88 mm sa 7 komora omogućava ugradnju trostrukih i sigurnosnih stakala do 56 mm. Odlične vrednosti zvučne izolacije i maksimalni komfor.
+
+U standardnoj izradi dostiže Uf = 0,95 W/(m²K), a sa dodatnim termo-ulošcima čak 0,88 W/(m²K) — dovoljno za pasivne kuće.`,
+    features: [
+      "Dubina ugradnje: 88 mm",
+      "7-komorna tehnologija",
+      "Uf do 0,95 W/(m²K) (0,88 sa termo-ulošcima)",
+      "Ispunjava zahteve pasivnih kuća",
+      "Trostruko/sigurnosno staklo do 56 mm",
+      "Vrhunska zvučna izolacija",
+      "Izvanredna protivprovalna zaštita",
+      "Bogata paleta boja i dekora",
+    ],
+  },
+];
+
 const PVCSystems = () => {
-  const [selectedSystem, setSelectedSystem] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-
-  const isMobile = window.innerWidth <= 768;
-
-  
-  const systems = [ 
-    {
-      id: "76",
-      title: "Trocal 76 sa srednjim zaptivanjem",
-      img: mm76,
-      desc: "Moderan PVC sistem sa odličnom toplotnom izolacijom i dugotrajnošću.",
-      details: `Trocal 76 predstavlja savremen 6-komorni sistem sa dubinom ugradnje od 76 mm i srednjim zaptivanjem. 
-  Ovaj sistem objedinjuje visok stepen energetske efikasnosti, zvučnu izolaciju i pouzdanu sigurnost. 
-  Dizajniran je tako da omogući fleksibilnost kod izbora stakala, uključujući dvostruko i trostruko zastakljivanje. 
-
-  Sa svojim savremenim izgledom, Trocal 76 nudi balans između funkcionalnosti, ekonomičnosti i estetike. 
-  Dodatna prednost je široka ponuda boja i dekora, što omogućava usklađivanje sa različitim stilovima enterijera i eksterijera. 
-
-  Ovaj profil je optimalan izbor za one koji žele dobru toplotnu zaštitu i savremeni izgled prozora po povoljnoj ceni.`,
-      features: [
-        "Dubina ugradnje rama: 76 mm",
-        "6-komorna tehnologija",
-        "Poboljšana toplotna izolacija",
-        "Mogućnost dvostrukog i trostrukog zastakljivanja",
-        "Visoka energetska efikasnost",
-        "Zvučna izolacija do 47 dB",
-        "Širok izbor dekora i boja",
-        "Pouzdana sigurnost i stabilnost",
-        "Moderan dizajn sa uskim vidnim površinama",
-      ],
-    },
-    {
-      id: "70",
-      title: "70mm - Trocal 70 CL – 5 komora",
-      img: mm70,
-      desc: "Praktičan i cenovno povoljan sistem za standardne zahteve.",
-      details: `Pri izboru prozora ne bi trebalo da pristajete na kompromis, jer su sigurnost i udobnost odrednice današnjeg kvaliteta življenja.
-
-  Prozori iz Trocal 70CL – 5 komora, Vam nude proizvod sa viškom vrednosti. Koncipirani po aktuelnom stanju tehnike pružaju mnoge mogućnosti individualnog uređenja.
-
-  Izborom Trocal 70 CL – 5 komora, vidno ćete uštedeti na troškovima grejanja i povećati ušuškanost u Vašim prostorijama. Petokomorna tehnologija i dubina ugradnje od 70 mm osetno doprinose toplotnoj zaštiti. Integrisanjem stakla u ovaj sistem, dobija se zvučna izolacija koja bolje upija i odbija zvučne talase.
-
-  Dubina ugradnje od 70 mm i osa od 13 mm pružaju znatnu protivprovalnu zaštitu. Obijanje prozora je otežano dubinom ugradnje, koja omogućava deblje zastakljivanje. U ovaj sistem se mogu ugraditi sigurnosni okovi, koji dublje naležu u štok od uobičajenog.
-
-  Prethodnik CL sistema, pri čemu CL označava “classic” i klasičan izgled profila, je širom sveta prodavan u milionima primeraka. Ovaj sistem može bez problema da iznese dvostruka i trostruka stakla. Ispunjava zahteve tržišta i za Vas predstavlja sigurnu kupovinu.`,
-      features: [
-        "Visoka toplotna izolacija Uf-vrednost 1,3 W/(m²K)",
-        "Zvučna izolacija do 45 dB",
-        "Dubina ugradnje 70 mm",
-        "5-komorna tehnologija",
-        "Dostupna rešenja protoka vazduha",
-        "Moderan, klasičan dizajn",
-        "Širok izbor dekora drveta i boja",
-        "Dodatna sigurnost sa 13 mm osom",
-        "Poboljšana statika",
-      ],
-    },
-    {
-      id: "88",
-      title: "88mm - TROCAL srednje zaptivanje – standard",
-      img: mm88,
-      desc: "Premium PVC sistem sa naprednim izolacionim svojstvima.",
-      details: `Budućnost je stigla – velike površine prozora, elegantan dizajn, visok stepen zvučne i toplotne izolacije kao i izvanredna sigurnost – inovativan prozor TROCAL 88 ispunjava sve današnje i buduće zahteve. 
-
-  Ovaj PVC prozor sa dubinom ugradnje od 88 mm nudi zahvaljujući modularnosti i upgrade tehnologiji najviši stepen rentabilnosti i individualnosti. 
-
-  Pomoću visoko stabilne konstrukcije profila, omogućena je ugradnja trostrukih i sigurnosnih stakala velikih površina, do maksimalne debljine 56 mm. Time se postižu izuzetne vrednosti zvučne izolacije i maksimalni komfor. 
-
-  Pozitivan efekat predstavljaju solarni dobici i smanjenje potrošnje energije, naročito zimi. 
-  Nov TROCAL 88, sedmokomorni sistem sa srednjim zaptivanjem, dostiže u standardnoj izradi visoke energetske zahteve pasivnih kuća. Koeficijent prolaza toplote od Uf = 0,95 W/(m²K) postiže se već sa paketom stakla debljine 48 mm, a sa dodatnim termo-ulošcima dostiže i Uf = 0,88 W/(m²K). 
-
-  Program TROCAL boja i dekora nudi širok izbor – od klasične bele, preko dekora drveta do univerzalnih i metalik boja. 
-  Naše greenline načelo: energetski efikasni prozorski sistemi, stabilizatori u svežem materijalu bez učešća olova i inteligentan koncept recikliranja, pružaju dodatnu dugotrajnost profila.`,
-      features: [
-        "Dubina ugradnje: 88 mm",
-        "7-komorna tehnologija",
-        "Uf-vrednost do 0,95 W/(m²K), uz termo-uloške do 0,88 W/(m²K)",
-        "Pogodan za pasivne kuće (ift smernica WA-15/2)",
-        "Mogućnost trostrukog i sigurnosnog stakla do 56 mm",
-        "Visoka zvučna izolacija",
-        "Velike staklene površine za maksimalnu svetlost",
-        "Izvanredna protivprovalna zaštita",
-        "Širok izbor boja i dekora (PVC bela, dekor folije, metalik boje)",
-        "Jednostavno održavanje, duga trajnost",
-      ],
-    },
-  ];
-
-  const handleSelect = (item) => {
-    setSelectedSystem(item);
-    if (isMobile) {
-      setShowModal(true);
-    }
-  };
+  const [selectedId, setSelectedId] = useState("76");
+  const selected = systems.find((s) => s.id === selectedId);
 
   return (
-    <Card className="shadow-lg border-0 rounded-4">
-      <Card.Body>
-        <div className="d-flex align-items-center justify-content-between mb-2">
-          <Card.Title className="mb-0 text-primary fw-bold">
-            PVC sistemi prozora i ulaznih vrata
-          </Card.Title>
-          <Badge bg="primary">Top izbor</Badge>
+    <div>
+      <div className="p-section-head">
+        <div>
+          <span className="eyebrow">PVC sistemi</span>
+          <h2 className="section-title mt-2">
+            Trocal profili — tri visine, jedan standard.
+          </h2>
         </div>
-        <Card.Text className="text-secondary">
-          Naši PVC sistemi pružaju odličnu termo i zvučnu izolaciju.
-        </Card.Text>
+        <p className="lead">
+          Nudimo Trocal 70, 76 i 88 mm — od klasičnog izbora do sistema za
+          pasivne kuće. Odaberite dubinu, mi savetujemo ostalo.
+        </p>
+      </div>
 
-        {/* Kartice */}
-        <Row xs={1} md={1} lg={3} className="g-4">
-          {systems.map((item) => (
-            <Col key={item.id}>
-              <Card
-                className={`h-100 border-0 shadow-lg rounded-4 overflow-hidden ${
-                  selectedSystem?.id === item.id ? "border border-primary" : ""
-                }`}
-              >
-                <div className="product-img-box">
-                  <img src={item.img} alt={item.title} />
-                </div>
-                <Card.Body>
-                  <Card.Title className="text-primary fw-bold">{item.title}</Card.Title>
-                  <Card.Text className="text-secondary">{item.desc}</Card.Text>
-                  <Button
-                    variant="dark"
-                    size="sm"
-                    onClick={() => handleSelect(item)}
-                  >
-                    {selectedSystem?.id === item.id ? "Odabrano" : "Prikaži detalje"}
-                  </Button>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
-        </Row>
+      <div className="p-grid p-grid--3">
+        {systems.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setSelectedId(s.id)}
+            className={`p-card ${
+              selectedId === s.id ? "is-selected" : ""
+            }`}
+            style={{
+              textAlign: "left",
+              cursor: "pointer",
+              padding: 0,
+              borderColor: selectedId === s.id ? "var(--brand-500)" : undefined,
+            }}
+          >
+            <div className="p-card__media">
+              <img src={s.img} alt={s.title} loading="lazy" />
+            </div>
+            <div className="p-card__body">
+              <span className="p-card__kicker">{s.kicker}</span>
+              <h3 className="p-card__title">{s.title}</h3>
+              <p className="p-card__text">{s.desc}</p>
+              <div className="p-card__actions">
+                <span
+                  className={
+                    selectedId === s.id ? "btn-brand btn-sm-pill" : "btn-brand-outline btn-sm-pill"
+                  }
+                >
+                  {selectedId === s.id ? "Prikazano ispod" : "Prikaži detalje"}
+                </span>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
 
-        {/* Detalji za desktop */}
-        {!isMobile && selectedSystem && (
-          <Card className="mt-5 border-0 shadow rounded-4">
-            <Card.Body>
-              <Row>
-                <Col lg={5} className="d-flex align-items-center">
-                  <Card.Img
-                    src={selectedSystem.img}
-                    alt={selectedSystem.title}
-                    style={{ maxHeight: "350px", objectFit: "contain" }}
-                  />
-                </Col>
-                <Col lg={7}>
-                  <h3 className="fw-bold text-dark">{selectedSystem.title}</h3>
-                  <p className="text-secondary" style={{ whiteSpace: "pre-line" }}>
-                    {selectedSystem.details}
-                  </p>
-                  <h5 className="fw-bold mt-4">Karakteristike:</h5>
-                  <ListGroup className="mb-3">
-                    {selectedSystem.features.map((f, i) => (
-                      <ListGroup.Item key={i}>{f}</ListGroup.Item>
-                    ))}
-                  </ListGroup>
-                </Col>
-              </Row>
-            </Card.Body>
-          </Card>
-        )}
-
-        {/* Modal za mobilni */}
-        {isMobile && selectedSystem && (
-          <Modal show={showModal} onHide={() => setShowModal(false)} fullscreen>
-            <Modal.Header closeButton>
-              <Modal.Title>{selectedSystem.title}</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-              <Card.Img
-                src={selectedSystem.img}
-                alt={selectedSystem.title}
-                style={{ maxHeight: "250px", objectFit: "contain", marginBottom: "1rem" }}
-              />
-              <p className="text-secondary" style={{ whiteSpace: "pre-line" }}>
-                {selectedSystem.details}
-              </p>
-              <h5 className="fw-bold mt-4">Karakteristike:</h5>
-              <ListGroup>
-                {selectedSystem.features.map((f, i) => (
-                  <ListGroup.Item key={i}>{f}</ListGroup.Item>
+      {selected && (
+        <div className="p-detail" style={{ margin: "3rem clamp(1rem, 3vw, 2.5rem) 0" }}>
+          <div className="p-detail__media">
+            <img src={selected.img} alt={selected.title} />
+          </div>
+          <div>
+            <span className="p-card__kicker">{selected.kicker}</span>
+            <h3 className="p-detail__title">{selected.title}</h3>
+            <p className="p-detail__text">{selected.details}</p>
+            <div>
+              <div className="p-detail__features-title">Ključne karakteristike</div>
+              <ul className="p-detail__features">
+                {selected.features.map((f) => (
+                  <li key={f}>{f}</li>
                 ))}
-              </ListGroup>
-            </Modal.Body>
-          </Modal>
-        )}
-      </Card.Body>
-    </Card>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 
