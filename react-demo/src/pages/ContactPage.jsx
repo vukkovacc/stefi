@@ -1,75 +1,89 @@
 import React from "react";
 import { Container, Row, Col, Card } from "react-bootstrap";
+import { EnvelopeFill, TelephoneFill, GeoAltFill } from "react-bootstrap-icons";
+import heroImg from "../assets/klizni.jpg";
+import "./ContactPage.css";
 
 const ContactPage = () => {
   return (
-    <Container className="mt-5 mb-5">
-      {/* Naslov */}
-      <Row className="text-center mb-5">
-        <Col>
-          <h1 className="fw-bold">Kontaktirajte nas</h1>
-          <p className="text-muted">
-            Uvek smo tu da odgovorimo na vaša pitanja i ponudimo najbolje
-            rešenje za vaš dom.
+    <div className="contact-page">
+      {/* Hero */}
+      <div
+        className="contact-hero"
+        style={{ backgroundImage: `url(${heroImg})` }}
+      >
+        <Container className="text-center">
+          <div className="eyebrow">MIKS – AL i PVC stolarija</div>
+          <h1 className="display-4 fw-bold mb-0">Kontakt</h1>
+          <div className="contact-hero-accent" />
+          <p className="lead mx-auto mb-0" style={{ maxWidth: "560px" }}>
+            Javite nam se za konsultaciju, merenje na terenu ili ponudu po meri.
           </p>
-        </Col>
-      </Row>
+        </Container>
+      </div>
 
-      {/* Kontakt informacije */}
-      <Row className="g-4 mb-5">
-        <Col md={4}>
-          <Card className="h-100 shadow-sm border-0 text-center">
-            <Card.Body>
-              <Card.Title>Email</Card.Title>
-              <Card.Text>
+      {/* Info kartice */}
+      <Container className="py-5">
+        <Row className="g-4">
+          <Col md={4}>
+            <Card className="contact-card shadow-sm">
+              <div className="icon-wrap">
+                <TelephoneFill />
+              </div>
+              <h5>Telefon</h5>
+              <div className="contact-line">
+                <a href="tel:+381615641680">+381 61 564 1680</a>
+              </div>
+              <div className="contact-line">
+                <a href="tel:+381605641680">+381 60 564 1680</a>
+              </div>
+            </Card>
+          </Col>
+
+          <Col md={4}>
+            <Card className="contact-card shadow-sm">
+              <div className="icon-wrap">
+                <EnvelopeFill />
+              </div>
+              <h5>Email</h5>
+              <div className="contact-line">
                 <a href="mailto:micaamiks@gmail.com">micaamiks@gmail.com</a>
-              </Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={4}>
-          <Card className="h-100 shadow-sm border-0 text-center">
-            <Card.Body>
-              <Card.Title>Telefon</Card.Title>
-              <Card.Text>
-                +381 61 564 1680
-              </Card.Text>
-              <Card.Text>
-                +381 60 564 1680
-              </Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={4}>
-          <Card className="h-100 shadow-sm border-0 text-center">
-            <Card.Body>
-              <Card.Title>Lokacija</Card.Title>
-              <Card.Text>Užice, Srbija</Card.Text>
-              <Card.Text>Vrela 7</Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+              </div>
+              <div className="contact-line text-muted small mt-2">
+                Odgovaramo obično u toku istog dana.
+              </div>
+            </Card>
+          </Col>
 
-      {/* Google mapa */}
-      <Row>
-        <Col>
-        {/* <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4890.346821409698!2d19.8576187!3d43.835155799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47582bc69e28363d%3A0x5eacbe89964abbf4!2sMiks%20Stolarija%20-%20ALU%20PVC!5e1!3m2!1sen!2srs!4v1758739758671!5m2!1sen!2srs" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> */}
-          <div className="ratio ratio-16x9 shadow-sm">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4890.346821409698!2d19.8576187!3d43.835155799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47582bc69e28363d%3A0x5eacbe89964abbf4!2sMiks%20Stolarija%20-%20ALU%20PVC!5e1!3m2!1sen!2srs!4v1758739758671!5m2!1sen!2srs"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Mapa lokacije"
-            ></iframe>
-          </div>
-        </Col>
-      </Row>
-    </Container>
+          <Col md={4}>
+            <Card className="contact-card shadow-sm">
+              <div className="icon-wrap">
+                <GeoAltFill />
+              </div>
+              <h5>Lokacija</h5>
+              <div className="contact-line">Vrela 7</div>
+              <div className="contact-line">31000 Užice, Srbija</div>
+              <div className="contact-line text-muted small mt-2">
+                Poseta uz najavu telefonom.
+              </div>
+            </Card>
+          </Col>
+        </Row>
+      </Container>
+
+      {/* Mapa */}
+      <Container className="pb-5">
+        <div className="contact-map-wrap ratio ratio-21x9">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4890.346821409698!2d19.8576187!3d43.835155799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47582bc69e28363d%3A0x5eacbe89964abbf4!2sMiks%20Stolarija%20-%20ALU%20PVC!5e1!3m2!1sen!2srs!4v1758739758671!5m2!1sen!2srs"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Mapa lokacije MIKS Stolarija - Užice, Vrela 7"
+            allowFullScreen
+          />
+        </div>
+      </Container>
+    </div>
   );
 };
 

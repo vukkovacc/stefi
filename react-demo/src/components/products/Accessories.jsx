@@ -1,5 +1,5 @@
 import React from "react";
-import { Row, Col, Card, Image } from "react-bootstrap";
+import { Row, Col, Card } from "react-bootstrap";
 
 // slike komarnici
 import roloKomarnik from "../../assets/rolo-komarnik.png";
@@ -36,13 +36,10 @@ const Accessories = () => {
         </p>
         <Row xs={1} md={2} className="g-4">
           <Col>
-            <Card className="shadow-sm border-0 rounded-4 h-100">
-              <Image
-                src={roletna}
-                alt="Roletna"
-                fluid
-                className="rounded-top"
-              />
+            <Card className="shadow-sm border-0 rounded-4 h-100 overflow-hidden">
+              <div className="product-img-box">
+                <img src={roletna} alt="Roletna" />
+              </div>
               <Card.Body>
                 <Card.Title className="fw-bold">Klasične roletne</Card.Title>
                 <Card.Text className="text-muted">
@@ -53,13 +50,10 @@ const Accessories = () => {
             </Card>
           </Col>
           <Col>
-            <Card className="shadow-sm border-0 rounded-4 h-100">
-              <Image
-                src={crossCutRoletna}
-                alt="Cross-cut roletna"
-                fluid
-                className="rounded-top"
-              />
+            <Card className="shadow-sm border-0 rounded-4 h-100 overflow-hidden">
+              <div className="product-img-box">
+                <img src={crossCutRoletna} alt="Cross-cut roletna" />
+              </div>
               <Card.Body>
                 <Card.Title className="fw-bold">Cross-cut roletne</Card.Title>
                 <Card.Text className="text-muted">
@@ -81,13 +75,10 @@ const Accessories = () => {
         </p>
         <Row xs={1} md={3} className="g-4">
           <Col>
-            <Card className="shadow-sm border-0 rounded-4 h-100">
-              <Image
-                src={roloKomarnik}
-                alt="Rolo komarnik"
-                fluid
-                className="rounded-top"
-              />
+            <Card className="shadow-sm border-0 rounded-4 h-100 overflow-hidden">
+              <div className="product-img-box product-img-box-sm">
+                <img src={roloKomarnik} alt="Rolo komarnik" />
+              </div>
               <Card.Body>
                 <Card.Title className="fw-bold">Rolo komarnik</Card.Title>
                 <Card.Text className="text-muted">
@@ -97,13 +88,10 @@ const Accessories = () => {
             </Card>
           </Col>
           <Col>
-            <Card className="shadow-sm border-0 rounded-4 h-100">
-              <Image
-                src={pliseKomarnik}
-                alt="Plise komarnik"
-                fluid
-                className="rounded-top"
-              />
+            <Card className="shadow-sm border-0 rounded-4 h-100 overflow-hidden">
+              <div className="product-img-box product-img-box-sm">
+                <img src={pliseKomarnik} alt="Plise komarnik" />
+              </div>
               <Card.Body>
                 <Card.Title className="fw-bold">Plise komarnik</Card.Title>
                 <Card.Text className="text-muted">
@@ -113,13 +101,10 @@ const Accessories = () => {
             </Card>
           </Col>
           <Col>
-            <Card className="shadow-sm border-0 rounded-4 h-100">
-              <Image
-                src={fiksniKomarnik}
-                alt="Fiksni komarnik"
-                fluid
-                className="rounded-top"
-              />
+            <Card className="shadow-sm border-0 rounded-4 h-100 overflow-hidden">
+              <div className="product-img-box product-img-box-sm">
+                <img src={fiksniKomarnik} alt="Fiksni komarnik" />
+              </div>
               <Card.Body>
                 <Card.Title className="fw-bold">Fiksni komarnik</Card.Title>
                 <Card.Text className="text-muted">
@@ -140,15 +125,12 @@ const Accessories = () => {
           od kvalitetnih materijala, sa raznim mogućnostima otvaranja i
           dodatnim sigurnosnim funkcijama.
         </p>
-        <Row className="g-4">
+        <Row className="g-4 justify-content-center">
           <Col md={8} lg={6}>
-            <Card className="shadow-sm border-0 rounded-4">
-              <Image
-                src={garaznaVrata}
-                alt="Garažna vrata"
-                fluid
-                className="rounded-top"
-              />
+            <Card className="shadow-sm border-0 rounded-4 overflow-hidden">
+              <div className="product-img-box product-img-box-lg">
+                <img src={garaznaVrata} alt="Garažna vrata" />
+              </div>
               <Card.Body>
                 <Card.Title className="fw-bold">Garažna vrata</Card.Title>
                 <Card.Text className="text-muted">

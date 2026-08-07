@@ -1,4 +1,4 @@
-import { Card, Button, Row, Col, Image } from "react-bootstrap";
+import { Card, Button, Row, Col } from "react-bootstrap";
 import { CheckCircle } from "react-bootstrap-icons";
 import aluKatalog from "../../assets/katalog_ALU.pdf";
 import alu from "../../assets/alupanel.png";
@@ -24,9 +24,11 @@ const Panels = () => {
       {/* PVC vs ALU */}
       <Row className="g-4 mb-5">
         <Col md={6}>
-          <Card className="border-0 shadow-sm h-100 rounded-4">
+          <Card className="border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+            <div className="product-img-box product-img-box-lg">
+              <img src={pvc} alt="PVC paneli" />
+            </div>
             <Card.Body className="p-4 text-center">
-              <Image src={pvc} alt="PVC paneli" fluid rounded className="mb-3 h-50" />
               <h5 className="fw-bold text-secondary mb-3">PVC paneli</h5>
               <p className="text-muted fs-6">
                 Laki za održavanje, energetski efikasni i dostupni u širokoj paleti
@@ -45,9 +47,11 @@ const Panels = () => {
         </Col>
 
         <Col md={6}>
-          <Card className="border-0 shadow-sm h-100 rounded-4">
+          <Card className="border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+            <div className="product-img-box product-img-box-lg">
+              <img src={alu} alt="ALU paneli" />
+            </div>
             <Card.Body className="p-4 text-center">
-              <Image src={alu} alt="ALU paneli" fluid rounded className="mb-3 h-50" />
               <h5 className="fw-bold text-secondary mb-3">ALU paneli</h5>
               <p className="text-muted fs-6">
                 Moderan izgled, otpornost na vremenske uslove i mogućnost

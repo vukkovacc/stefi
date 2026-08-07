@@ -1,0 +1,111 @@
+.contact-page {
+  --miks-teal: #12b3aa;
+  --miks-teal-dark: #0b7f79;
+}
+
+/* Hero */
+.contact-hero {
+  position: relative;
+  min-height: 42vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.contact-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 15, 20, 0.75) 0%,
+    rgba(10, 15, 20, 0.6) 100%
+  );
+}
+
+.contact-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-hero .eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--miks-teal);
+}
+
+.contact-hero-accent {
+  width: 64px;
+  height: 4px;
+  background: var(--miks-teal);
+  border-radius: 2px;
+  margin: 1rem auto 1.25rem;
+}
+
+/* Info cards */
+.contact-card {
+  border: 0;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #fff;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1) !important;
+}
+
+.contact-card .icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(18, 179, 170, 0.12);
+  color: var(--miks-teal-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 1.6rem;
+}
+
+.contact-card h5 {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.contact-card a {
+  color: var(--miks-teal-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-card a:hover {
+  color: var(--miks-teal);
+  text-decoration: underline;
+}
+
+.contact-card .contact-line {
+  color: #495057;
+  margin-bottom: 0.25rem;
+}
+
+/* Map */
+.contact-map-wrap {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.contact-map-wrap iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}

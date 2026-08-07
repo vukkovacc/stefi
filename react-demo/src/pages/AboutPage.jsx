@@ -1,131 +1,186 @@
-import React from 'react';
+import React from "react";
+import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { PatchCheckFill, Award, Headset } from "react-bootstrap-icons";
+import "./AboutPage.css";
 
-import { Container, Row, Col, Card, Image, Button } from "react-bootstrap";
-import heroImg from "../assets/88mm.jpg"; 
-import teamImg from "../assets/88mm.jpg";
-import missionImg from "../assets/88mm.jpg";
-import valuesImg from "../assets/88mm.jpg";
-import video from "../assets/gostilje.mp4";
+import heroImg from "../assets/garazna.png";
+import storyImg from "../assets/klizni.jpg";
+import pvcImg from "../assets/88mm.jpg";
+import aluminumImg from "../assets/alh.webp";
+import panelsImg from "../assets/alupanel.png";
+import slidingImg from "../assets/klizni.jpg";
+import accessoriesImg from "../assets/roletne.png";
+
+const yearsOfExperience = new Date().getFullYear() - 2007;
+
+const stats = [
+  { value: `${yearsOfExperience}+`, label: "godina iskustva" },
+  { value: "5", label: "kategorija proizvoda" },
+  { value: "3", label: "PVC sistema u ponudi (70/76/88mm)" },
+];
+
+const categories = [
+  {
+    title: "PVC sistemi",
+    img: pvcImg,
+    text: "Prozori i vrata sa odličnom toplotnom i zvučnom izolacijom.",
+  },
+  {
+    title: "Aluminijumski sistemi",
+    img: aluminumImg,
+    text: "Moderna, izdržljiva rešenja za velike staklene površine.",
+  },
+  {
+    title: "Paneli",
+    img: panelsImg,
+    text: "Ulazna vrata i paneli u različitim dezenima i bojama.",
+  },
+  {
+    title: "Klizni sistemi",
+    img: slidingImg,
+    text: "Praktična rešenja koja štede prostor i uklapaju se u svaki enterijer.",
+  },
+  {
+    title: "Roletne i dodaci",
+    img: accessoriesImg,
+    text: "Roletne, komarnici i dodatna oprema za vaš dom.",
+  },
+];
+
+const values = [
+  {
+    icon: <PatchCheckFill />,
+    title: "Kvalitet izrade",
+    text: "Radimo sa proverenim profilima i okovima, uz pažnju posvećenu svakom detalju ugradnje.",
+  },
+  {
+    icon: <Award />,
+    title: `${yearsOfExperience}+ godina u zanatu`,
+    text: "Od 2007. godine gradimo iskustvo kroz stotine izvedenih projekata u Užicu i okolini.",
+  },
+  {
+    icon: <Headset />,
+    title: "Podrška posle ugradnje",
+    text: "Tu smo i nakon završenog posla – za servis, podešavanje i dodatna pitanja.",
+  },
+];
 
 const AboutPage = () => {
   return (
-    <>
-      {/* Hero sekcija */}
+    <div className="about-page">
+      {/* Hero */}
       <div
-        className="text-center text-white d-flex align-items-center justify-content-center"
-        style={{
-          backgroundImage: `url(${heroImg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          height: "60vh",
-        }}
+        className="about-hero"
+        style={{ backgroundImage: `url(${heroImg})` }}
       >
-        <div className="bg-dark bg-opacity-50 p-4 rounded">
-          <h1 className="display-4 fw-bold">O nama</h1>
-          <p className="lead">
-            Mi gradimo rešenja koja inspirišu i povezuju ljude.
+        <Container className="text-center">
+          <div className="eyebrow">MIKS – AL i PVC stolarija</div>
+          <h1 className="display-4 fw-bold mb-0">O nama</h1>
+          <div className="about-hero-accent" />
+          <p className="lead mx-auto" style={{ maxWidth: "560px" }}>
+            Porodična firma iz Užica koja od 2007. godine izrađuje i ugrađuje
+            kvalitetnu PVC i aluminijumsku stolariju.
           </p>
-          <Button variant="light" size="lg">
-            Kontaktiraj nas
+          <Button as={Link} to="/contact" variant="light" size="lg">
+            Kontaktirajte nas
           </Button>
-        </div>
+        </Container>
       </div>
 
-      {/* Sekcija - O nama */}
+      {/* Ko smo mi */}
       <Container className="py-5">
-        <Row className="align-items-center g-4">
+        <Row className="align-items-center g-5">
           <Col md={6}>
-            <h2 className="fw-bold mb-3">Ko smo mi?</h2>
+            <h2 className="fw-bold mb-3">Ko smo mi</h2>
             <p>
-              Naša kompanija je posvećena inovacijama i kvalitetu. 
-              Sa dugogodišnjim iskustvom u industriji, 
-              težimo da pružimo najbolja rešenja za naše klijente. 
-              Naš tim kombinuje stručnost i kreativnost kako bi stvorio proizvode 
-              koji ne samo da zadovoljavaju potrebe tržišta, 
-              već i inspirišu zajednice širom sveta.
+              MIKS je porodična firma sa sedištem u Užicu, osnovana 2007.
+              godine. Bavimo se izradom i ugradnjom PVC i aluminijumske
+              stolarije – od prozora i vrata, preko kliznih sistema i panela,
+              do roletni i komarnika.
             </p>
             <p>
-              Verujemo da su poverenje, transparentnost i predanost ključ uspeha.
+              Svaki posao radimo po meri: konsultacije na terenu, precizno
+              merenje i ugradnju izvodi naš tim, bez podizvođača i bez
+              prečica.
+            </p>
+            <p className="mb-0">
+              Sarađujemo sa proverenim proizvođačima profila, što nam
+              omogućava da ponudimo rešenja za različite potrebe i budžete.
             </p>
           </Col>
-          <Col md={6} className="text-center">
-            <video className="w-100" autoPlay loop muted>
-                <source
-                    src={video}
-                    alt="Gostilje"
-                    type="video/mp4"
-                    allowFullScreen
-                    className="shadow-lg fluid rounded"
-                    width="200" 
-                    height="400"
-                />
-            </video>
+          <Col md={6}>
+            <div className="about-story-img-wrap">
+              <img src={storyImg} alt="Klizni sistem – primer izrade" />
+            </div>
           </Col>
         </Row>
       </Container>
 
-      {/* Sekcija - Naša misija i vrednosti */}
-      <Container className="py-5">
-        <h2 className="fw-bold text-center mb-4">Naša misija i vrednosti</h2>
-        <Row className="g-4">
-          <Col md={4}>
-            <Card className="h-100 shadow-sm border-0 rounded-4 text-center p-3">
-              <Card.Img
-                variant="top"
-                src={missionImg}
-                className="rounded-3 mb-3"
-              />
-              <Card.Body>
-                <Card.Title>Naša misija</Card.Title>
-                <Card.Text>
-                  Težimo da unapredimo živote kroz inovacije, 
-                  kvalitetne proizvode i održiva rešenja.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={4}>
-            <Card className="h-100 shadow-sm border-0 rounded-4 text-center p-3">
-              <Card.Img
-                variant="top"
-                src={valuesImg}
-                className="rounded-3 mb-3"
-              />
-              <Card.Body>
-                <Card.Title>Naše vrednosti</Card.Title>
-                <Card.Text>
-                  Integritet, poverenje i posvećenost klijentima su temelji
-                  našeg rada.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={4}>
-            <Card className="h-100 shadow-sm border-0 rounded-4 text-center p-3">
-              <Card.Img
-                variant="top"
-                src={teamImg}
-                className="rounded-3 mb-3"
-              />
-              <Card.Body>
-                <Card.Title>Naš tim</Card.Title>
-                <Card.Text>
-                  Naši ljudi su srce kompanije – posvećeni, kreativni i spremni
-                  da grade budućnost.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-      </Container>
-
-      {/* Footer deo */}
-      <div className="bg-dark text-white text-center py-4">
-        <p className="mb-0">
-          © {new Date().getFullYear()} Naša kompanija. Sva prava zadržana.
-        </p>
+      {/* Stats */}
+      <div className="about-stats py-5">
+        <Container>
+          <Row className="text-center g-4">
+            {stats.map((s) => (
+              <Col md={4} key={s.label}>
+                <div className="stat-value">{s.value}</div>
+                <div className="stat-label">{s.label}</div>
+              </Col>
+            ))}
+          </Row>
+        </Container>
       </div>
-    </>
+
+      {/* Cime se bavimo */}
+      <Container className="py-5">
+        <h2 className="fw-bold text-center mb-2">Čime se bavimo</h2>
+        <p className="text-secondary text-center mb-5">
+          Pregled naših osnovnih kategorija proizvoda.
+        </p>
+        <Row className="g-4 justify-content-center">
+          {categories.map((c) => (
+            <Col md={6} lg={4} key={c.title}>
+              <Link to="/work" className="about-work-card card shadow-sm">
+                <div className="about-work-img">
+                  <img src={c.img} alt={c.title} />
+                </div>
+                <Card.Body>
+                  <Card.Title className="fw-bold">{c.title}</Card.Title>
+                  <Card.Text className="text-secondary">{c.text}</Card.Text>
+                  <span className="about-work-link">Pogledaj više →</span>
+                </Card.Body>
+              </Link>
+            </Col>
+          ))}
+        </Row>
+      </Container>
+
+      {/* Vrednosti */}
+      <Container className="py-5">
+        <Row className="g-4 text-center">
+          {values.map((v) => (
+            <Col md={4} key={v.title}>
+              <div className="about-value-icon">{v.icon}</div>
+              <h5 className="fw-bold">{v.title}</h5>
+              <p className="text-secondary mb-0">{v.text}</p>
+            </Col>
+          ))}
+        </Row>
+      </Container>
+
+      {/* CTA */}
+      <div className="about-cta py-5 text-center">
+        <Container>
+          <h3 className="fw-bold mb-2">Planirate zamenu stolarije?</h3>
+          <p className="mb-4" style={{ opacity: 0.85 }}>
+            Javite nam se za besplatnu konsultaciju i ponudu po meri.
+          </p>
+          <Button as={Link} to="/contact" variant="light" size="lg">
+            Zatražite ponudu
+          </Button>
+        </Container>
+      </div>
+    </div>
   );
 };
 

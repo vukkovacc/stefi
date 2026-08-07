@@ -119,16 +119,13 @@ const PVCSystems = () => {
           {systems.map((item) => (
             <Col key={item.id}>
               <Card
-                className={`h-100 border-0 shadow-lg rounded-4 ${
+                className={`h-100 border-0 shadow-lg rounded-4 overflow-hidden ${
                   selectedSystem?.id === item.id ? "border border-primary" : ""
                 }`}
               >
-                <Card.Img
-                  variant="top"
-                  src={item.img}
-                  alt={item.title}
-                  style={{ height: "250px", objectFit: "contain" }}
-                />
+                <div className="product-img-box">
+                  <img src={item.img} alt={item.title} />
+                </div>
                 <Card.Body>
                   <Card.Title className="text-primary fw-bold">{item.title}</Card.Title>
                   <Card.Text className="text-secondary">{item.desc}</Card.Text>

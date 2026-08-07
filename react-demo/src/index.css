@@ -11,6 +11,45 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Brand */
+  --miks-teal: #12b3aa;
+  --miks-teal-dark: #0b7f79;
+  --miks-dark: #0d1117;
+  --miks-surface: #f4f6f6;
+}
+
+/* Brand buttons - koristi umesto Bootstrap variant="primary" */
+.btn-miks {
+  background-color: var(--miks-teal);
+  border: 1px solid var(--miks-teal);
+  color: #fff;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-miks:hover,
+.btn-miks:focus {
+  background-color: var(--miks-teal-dark);
+  border-color: var(--miks-teal-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-miks-outline {
+  background-color: transparent;
+  border: 1px solid var(--miks-teal);
+  color: var(--miks-teal-dark);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-miks-outline:hover,
+.btn-miks-outline:focus {
+  background-color: var(--miks-teal);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 a {

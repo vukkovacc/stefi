@@ -1,6 +1,42 @@
 import React from "react";
 import { Container, Row, Col, Button, Card } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import {
+  DoorClosedFill,
+  Grid3x3GapFill,
+  ArrowLeftRight,
+  CloudSunFill,
+  BugFill,
+} from "react-bootstrap-icons";
 import "./Home.css"; // dodaćemo custom stil za background
+
+const services = [
+  {
+    icon: <DoorClosedFill />,
+    title: "PVC Stolarija",
+    text: "Trajna i energetski efikasna rešenja koja se lako uklapaju u svaki prostor.",
+  },
+  {
+    icon: <Grid3x3GapFill />,
+    title: "Aluminijumska stolarija",
+    text: "Moderan izgled, visoka otpornost i dug vek trajanja uz minimalno održavanje.",
+  },
+  {
+    icon: <ArrowLeftRight />,
+    title: "Uskočno-klizni otvori",
+    text: "Praktična rešenja za maksimalnu uštedu prostora i moderan enterijer.",
+  },
+  {
+    icon: <CloudSunFill />,
+    title: "Roletne",
+    text: "Zaštita od sunca i neželjenih pogleda, sa modernim dizajnom i funkcionalnošću.",
+  },
+  {
+    icon: <BugFill />,
+    title: "Komarnici",
+    text: "Diskretna i efikasna zaštita od insekata uz potpunu prozračnost prostora.",
+  },
+];
 
 const Home = () => {
   return (
@@ -13,7 +49,7 @@ const Home = () => {
             Sa vama od <span className="fw-bold">2007</span> — tradicija i
             kvalitet u svakoj izradi.
           </p>
-          <Button variant="light" size="lg" href="/work">
+          <Button as={Link} to="/work" variant="light" size="lg">
             Pogledajte naš rad
           </Button>
         </Container>
@@ -21,65 +57,18 @@ const Home = () => {
 
       {/* Usluge */}
       <Container className="text-center mt-5 mb-5">
-        <Row className="g-4">
-          <Col md={4}>
-            <Card className="h-100 shadow-sm border-0">
-              <Card.Body>
-                <Card.Title>PVC Stolarija</Card.Title>
-                <Card.Text>
-                  Trajna i energetski efikasna rešenja koja se lako uklapaju u
-                  svaki prostor.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={4}>
-            <Card className="h-100 shadow-sm border-0">
-              <Card.Body>
-                <Card.Title>Aluminijumska stolarija</Card.Title>
-                <Card.Text>
-                  Moderan izgled, visoka otpornost i dug vek trajanja uz
-                  minimalno održavanje.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={4}>
-            <Card className="h-100 shadow-sm border-0">
-              <Card.Body>
-                <Card.Title>Uskočno-klizni otvori</Card.Title>
-                <Card.Text>
-                  Praktična rešenja za maksimalnu uštedu prostora i moderan
-                  enterijer.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-
-        <Row className="g-4 mt-3">
-          <Col md={6}>
-            <Card className="h-100 shadow-sm border-0">
-              <Card.Body>
-                <Card.Title>Roletne</Card.Title>
-                <Card.Text>
-                  Zaštita od sunca i neželjenih pogleda, sa modernim dizajnom i
-                  funkcionalnošću.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={6}>
-            <Card className="h-100 shadow-sm border-0">
-              <Card.Body>
-                <Card.Title>Komarnici</Card.Title>
-                <Card.Text>
-                  Diskretna i efikasna zaštita od insekata uz potpunu
-                  prozračnost prostora.
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
+        <Row className="g-4 justify-content-center">
+          {services.map((s) => (
+            <Col md={4} key={s.title}>
+              <Card as={Link} to="/work" className="home-service-card h-100 shadow-sm border-0">
+                <Card.Body>
+                  <div className="home-service-icon">{s.icon}</div>
+                  <Card.Title>{s.title}</Card.Title>
+                  <Card.Text>{s.text}</Card.Text>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
         </Row>
       </Container>
     </>

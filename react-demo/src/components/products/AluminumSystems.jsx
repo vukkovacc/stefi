@@ -1,5 +1,6 @@
 import React from "react";
-import { Card, Row, Col, Button } from "react-bootstrap";
+import { Card, Row, Col } from "react-bootstrap";
+import { FileEarmarkPdfFill } from "react-bootstrap-icons";
 import alt77 from "../../assets/altermo.webp";
 import akord from "../../assets/acordion.webp";
 import ssi from "../../assets/ssi128.webp";
@@ -14,7 +15,7 @@ const AluminumSystems = () => {
         U ponudi imamo konstrukcije sa i bez termo prekida.
       </p>
 
-      <Row xs={1} md={2} lg={2} className="g-4">
+      <Row xs={1} sm={2} lg={4} className="g-4">
         {/* Primer jedne kartice */}
         {[
           {
@@ -27,7 +28,7 @@ const AluminumSystems = () => {
             title: "Akordion",
             img: akord,
             desc: "Fleksibilna aluminijumska konstrukcija pogodna za veće otvore.",
-            link: "https://www.proal.rs/ws/media-library/9cd44ea6d44f4a51a5d03ad1f37dd102/kds-55-akordion-katalog.pdf",
+            link: "https://proal.rs/ws/media-library/bbb410226953f43ae5b96ed14867e0e2/panorama.pdf",
           },
           {
             title: "SSi 128",
@@ -43,25 +44,25 @@ const AluminumSystems = () => {
           },
         ].map((item, idx) => (
           <Col key={idx}>
-            <Card className="h-100 border-0 shadow-lg rounded-4">
-              <Card.Img
-                variant="top"
-                src={item.img}
-                alt={item.title}
-                style={{ height: "450px", objectFit: "contain" }}
-              />
-              <Card.Body>
+            <Card className="h-100 border-0 shadow-lg rounded-4 overflow-hidden">
+              <div className="product-img-box">
+                <img src={item.img} alt={item.title} />
+              </div>
+              <Card.Body className="d-flex flex-column">
                 <Card.Title className="text-primary fw-bold">
                   {item.title}
                 </Card.Title>
-                <Card.Text className="text-secondary">{item.desc}</Card.Text>
-                <Button
-                  variant="outline-primary"
+                <Card.Text className="text-secondary flex-grow-1">
+                  {item.desc}
+                </Card.Text>
+                <a
                   href={item.link}
                   target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-miks-outline align-self-start d-inline-flex align-items-center gap-2"
                 >
-                  📄 Preuzmi PDF
-                </Button>
+                  <FileEarmarkPdfFill /> Preuzmi PDF
+                </a>
               </Card.Body>
             </Card>
           </Col>
