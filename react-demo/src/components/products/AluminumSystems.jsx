@@ -33,6 +33,7 @@ const items = [
     desc: "Za unutrašnje pregrade i objekte gde izolacija nije prioritet.",
     link: "https://www.proal.rs/ws/media-library/f780b8a25ade4702b203d7d84420df14/alh-62.pdf",
   },
+  
 ];
 
 const AluminumSystems = () => {
